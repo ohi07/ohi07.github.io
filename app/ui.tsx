@@ -13,8 +13,17 @@ import {
   ArrowUp,
   Mail,
 } from "lucide-react";
-import { projects, metrics, github, linkedin, email } from "./data";
-const links = ["Projects", "Research", "Writing", "About"];
+import {
+  results,
+  thesisMethods,
+  archive,
+  projects,
+  metrics,
+  github,
+  linkedin,
+  email,
+} from "./data";
+const links = ["Research", "Projects", "Writing", "About"];
 export function Nav() {
   const [light, setLight] = useState(false),
     [open, toggle] = useState(false),
@@ -136,7 +145,7 @@ export function Work() {
           Selected projects<span>.</span>
         </h2>
         <div className="filters">
-          {["All", "ML", "Web", "Tools"].map((f) => (
+          {["All", "ML", "Web", "Tools", "Graphics"].map((f) => (
             <button key={f} aria-pressed={filter === f} onClick={() => set(f)}>
               {f === "ML" ? "AI & ML" : f}
             </button>
@@ -172,6 +181,7 @@ export function Work() {
             </article>
           ))}
       </div>
+      <ProjectArchive filter={filter} key={filter} />
       <div className="row">
         {filter === "All" ? (
           <a className="textlink" href={github + "?tab=repositories"}>
@@ -179,7 +189,7 @@ export function Work() {
           </a>
         ) : (
           <button className="textlink" onClick={() => set("All")}>
-            Show all six projects <ArrowRight />
+            Show all projects <ArrowRight />
           </button>
         )}
         <a href={projects[0].demo} className="textlink">
@@ -266,5 +276,68 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export function ThesisChart() {
+  const [index, setIndex] = useState(0);
+  const result = results[index];
+  return (
+    <div className="chart thesis-chart">
+      <div className="filters" role="group" aria-label="Thesis evaluation">
+        {results.map(({ label }, i) => (
+          <button
+            key={label}
+            onClick={() => setIndex(i)}
+            aria-pressed={i === index}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <h4>{result.name}</h4>
+        {result.values.map((v, i) => (
+          <div className="metric" key={i}>
+            <div>
+              {thesisMethods[i]}
+              <b>{v.toFixed(2)}%</b>
+            </div>
+            <div className="track">
+              <div style={{ width: v + "%" }} />
+            </div>
+          </div>
+        ))}
+        <p className="caption">{result.note}</p>
+      </div>
+      <small>Classification accuracy · Single seed</small>
+    </div>
+  );
+}
+function ProjectArchive({ filter }: { filter: string }) {
+  const list = archive.filter((p) => filter === "All" || p.category === filter);
+  const rows = list.map((p) => (
+    <div className="archive-row" key={p.title}>
+      <h3>
+        {p.repo ? (
+          <a href={github + "/" + p.repo}>
+            {p.title} <ArrowUpRight />
+          </a>
+        ) : (
+          p.title
+        )}
+      </h3>
+      <p>{p.description}</p>
+    </div>
+  ));
+  return filter === "All" ? (
+    <details className="archive">
+      <summary>
+        More projects <small>{list.length} in the archive</small>
+      </summary>
+      {rows}
+    </details>
+  ) : (
+    <div className="archive">{rows}</div>
   );
 }

@@ -110,3 +110,103 @@ export const posts = [
     action: "Explore the evaluation",
   },
 ];
+
+export const thesisTitle =
+  "Unified Meta-Learning Framework for Continual Test-Time Adaptation of Multi-Modal Vision Foundation Models Under Compound Distribution Shifts";
+export const thesisPath = "/research/umctta/";
+// UMCTTA undergraduate thesis, Tables 5.1–5.4. Percent accuracy, one seed.
+export const thesisMethods = [
+  "No adaptation",
+  "Fixed-rate adaptation",
+  "Meta-learned rates",
+];
+export const results = [
+  {
+    label: "Compound",
+    name: "CIFAR-10-C · Compound shifts",
+    values: [81.74, 40.6, 81.73],
+    note: "Mean across six pairs of image corruptions.",
+  },
+  {
+    label: "Continual",
+    name: "CIFAR-10-C · Continual stream",
+    values: [90.66, 10.87, 90.66],
+    note: "Corruptions changed in sequence without a model reset.",
+  },
+  {
+    label: "10 classes",
+    name: "CIFAR-10-C · Standard",
+    values: [89.15, 71.29, 89.15],
+    note: "15 corruptions at five severity levels, one at a time.",
+  },
+  {
+    label: "100 classes",
+    name: "CIFAR-100-C · Standard",
+    values: [71.92, 1.23, 71.92],
+    note: "The same 75 conditions with 100 classes instead of 10.",
+  },
+];
+export const archive = [
+  {
+    title: "GoGig",
+    repo: "GoGig",
+    category: "Web",
+    description:
+      "A freelance marketplace that turns an accepted bid into an order, with Stripe test checkout, delivery approval and live messaging.",
+  },
+  {
+    title: "Multi-genre music generation",
+    repo: "UNN-for-Multi-Genre-Music-Generation",
+    category: "ML",
+    description:
+      "A symbolic music project comparing recurrent autoencoders, variational models and a Transformer decoder on MIDI sequences.",
+  },
+  {
+    title: "WTCflix",
+    repo: "WTCflix",
+    category: "Web",
+    description:
+      "A React interface for browsing films and TV shows, searching titles and asking for recommendations.",
+  },
+  {
+    title: "WTCmart",
+    repo: "WTCmart",
+    category: "Web",
+    description:
+      "A responsive storefront for finding products, reviewing prices and managing a shopping cart.",
+  },
+  {
+    title: "BRACU Placement Hub",
+    category: "Web",
+    description:
+      "A university placement portal for managing student profiles, posting vacancies and tracking applications.",
+  },
+  {
+    title: "Food Delivery",
+    repo: "FoodDelivery",
+    category: "Web",
+    description:
+      "A Django ordering system with a menu, cart, order tracking and administrative tools backed by a relational database.",
+  },
+  {
+    title: "Obesity analysis",
+    repo: "Obesity-Analysis",
+    category: "ML",
+    description:
+      "A Python study of associations between lifestyle variables and obesity categories, with correlation plots and feature rankings.",
+  },
+  {
+    title: "Shooting Arena 2.0",
+    repo: "Shooting-Arena-2.0",
+    category: "Graphics",
+    description:
+      "A 3D graphics project in Python, PyOpenGL and GLUT with interactive camera controls, animation and computer-controlled characters.",
+  },
+  {
+    title: "Local Stream Clipper",
+    repo: "LocalStreamClipper",
+    category: "Tools",
+    description:
+      "A local video workflow that transcribes speech with faster-whisper and renders vertical clips with FFmpeg.",
+  },
+];
