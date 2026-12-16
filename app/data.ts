@@ -148,6 +148,34 @@ export const results = [
 ];
 export const archive = [
   {
+    title: "ChampSearch",
+    repo: "ChampSearch",
+    category: "ML",
+    description:
+      "A PDF search engine that combines keyword, vector, visual and graph retrieval, then checks whether the cited passages support each claim.",
+  },
+  {
+    title: "VAY Desk",
+    repo: "VAY-Desk",
+    category: "Tools",
+    description:
+      "An IT helpdesk with staff tickets and an equipment register, built with FastAPI, React and PostgreSQL.",
+  },
+  {
+    title: "VAY Drive",
+    repo: "VAY-Drive",
+    category: "Tools",
+    description:
+      "A self-hosted file manager with separate member drives, folder organization and trash recovery. Files live in MinIO and metadata in PostgreSQL.",
+  },
+  {
+    title: "ClipForge",
+    repo: "ClipForge",
+    category: "Tools",
+    description:
+      "A Streamlit prototype for previewing short video clips, editing titles and descriptions, and approving clips for publication.",
+  },
+  {
     title: "GoGig",
     repo: "GoGig",
     category: "Web",
