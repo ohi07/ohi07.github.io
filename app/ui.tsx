@@ -1,0 +1,270 @@
+"use client";
+import stats from "./stats.json";
+import { useEffect, useState } from "react";
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  Sun,
+  Moon,
+  ArrowRight,
+  Copy,
+  Check,
+  ArrowUp,
+  Mail,
+} from "lucide-react";
+import { projects, metrics, github, linkedin, email } from "./data";
+const links = ["Projects", "Research", "Writing", "About"];
+export function Nav() {
+  const [light, setLight] = useState(false),
+    [open, toggle] = useState(false),
+    [active, setActive] = useState("");
+  useEffect(() => {
+    setLight(document.documentElement.dataset.theme === "light");
+    function scroll() {
+      setActive(
+        links
+          .filter(
+            (s) =>
+              (document.getElementById(s.toLowerCase())?.getBoundingClientRect()
+                .top ?? 999) < 180,
+          )
+          .pop() || "",
+      );
+    }
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") toggle(false);
+    }
+    scroll();
+    window.addEventListener("scroll", scroll);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+  return (
+    <header>
+      <div className="wrap bar">
+        <a href="/" className="logo" aria-label="Ohi home">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m11 12-8 8 8 8m18-16 8 8-8 8M24 7l-8 26" />
+          </svg>
+          Ohi<span>.</span>
+        </a>
+        <nav className={open ? "open" : ""} id="menu">
+          {links.map((s) => (
+            <a
+              className={active === s ? "active" : ""}
+              key={s}
+              href={"/#" + s.toLowerCase()}
+              onClick={() => toggle(false)}
+            >
+              {s}
+            </a>
+          ))}
+        </nav>
+        <div className="right">
+          <button
+            className="theme"
+            aria-label={"Switch to " + (light ? "dark" : "light") + " theme"}
+            onClick={() => {
+              let t = light ? "dark" : "light";
+              document.documentElement.dataset.theme = t;
+              setLight(!light);
+              try {
+                localStorage.theme = t;
+              } catch {}
+            }}
+          >
+            {light ? <Moon /> : <Sun />}
+          </button>
+          <a className="contact" href="/#contact" onClick={() => toggle(false)}>
+            Get in touch <ArrowUpRight />
+          </a>
+          <button
+            className="hamb"
+            aria-label="Toggle menu"
+            aria-controls="menu"
+            aria-expanded={open}
+            onClick={() => toggle(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+export function Social() {
+  return (
+    <>
+      <a aria-label="GitHub profile" href={github}>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.79 2.74 1.27 3.41.97.11-.75.41-1.26.75-1.55-2.58-.3-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.22 11.22 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z" />
+        </svg>
+      </a>
+      <a href={linkedin} aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            fillRule="evenodd"
+            d="M3 1.4h18q1.6 0 1.6 1.6v18q0 1.6-1.6 1.6H3q-1.6 0-1.6-1.6V3q0-1.6 1.6-1.6ZM5 9v10h3V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9v10h3v-5c0-2.9 3.4-3.2 3.4-.3V19h3v-6.2c0-4.7-4.8-4.8-6.5-2.6V9Z"
+          />
+        </svg>
+      </a>
+      <a href={"mailto:" + email} aria-label="Email Ohi">
+        <Mail />
+      </a>
+    </>
+  );
+}
+export function Work() {
+  const [filter, set] = useState("All");
+  return (
+    <section id="projects">
+      <div className="heading">
+        <h2>
+          Selected projects<span>.</span>
+        </h2>
+        <div className="filters">
+          {["All", "ML", "Web", "Tools"].map((f) => (
+            <button key={f} aria-pressed={filter === f} onClick={() => set(f)}>
+              {f === "ML" ? "AI & ML" : f}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid">
+        {projects
+          .filter((p) => filter === "All" || filter === p.category)
+          .map((p) => (
+            <article key={p.slug}>
+              <a href={"/projects/" + p.slug + "/"}>
+                <img
+                  className="cover"
+                  src={"/" + p.slug + ".svg"}
+                  alt=""
+                  width="640"
+                  height="350"
+                />
+                <div className="info">
+                  <h3>
+                    {p.title}
+                    <ArrowUpRight />
+                  </h3>
+                  <p>{p.intro}</p>
+                  <div className="tags">
+                    {p.stack.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            </article>
+          ))}
+      </div>
+      <div className="row">
+        {filter === "All" ? (
+          <a className="textlink" href={github + "?tab=repositories"}>
+            All {stats.repos} repositories <ArrowUpRight />
+          </a>
+        ) : (
+          <button className="textlink" onClick={() => set("All")}>
+            Show all six projects <ArrowRight />
+          </button>
+        )}
+        <a href={projects[0].demo} className="textlink">
+          Try DataLens <ArrowUpRight />
+        </a>
+      </div>
+    </section>
+  );
+}
+export function Chart() {
+  const [ix, select] = useState(0);
+  return (
+    <div className="chart">
+      <div className="filters">
+        {metrics.map(({ label }, i) => (
+          <button key={label} aria-pressed={i === ix} onClick={() => select(i)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <h4>
+          {
+            [
+              "Severe blur",
+              "Severe low light",
+              "Severe occlusion",
+              "Clean images",
+            ][ix]
+          }{" "}
+          · Validation accuracy
+        </h4>
+        {metrics[ix].values.map((v, i) => (
+          <div className="metric" key={i}>
+            <div>
+              {["Basic", "Generic", "Targeted"][i]}
+              <b>{v.toFixed(2)}%</b>
+            </div>
+            <div className="track">
+              <div style={{ width: v + "%" }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <small>Mean across 3 seeds · 105 validation images</small>
+    </div>
+  );
+}
+export function Footer() {
+  const [label, show] = useState("Copy email");
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <h2>
+          Get in touch<span>.</span>
+        </h2>
+        <div className="mail">
+          <a href={"mailto:" + email}>{email}</a>
+          <button
+            aria-label={label}
+            title={label}
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(email);
+                show("Copied");
+              } catch {
+                show("Select the address to copy");
+              }
+              setTimeout(() => show("Copy email"), 2500);
+            }}
+          >
+            {label === "Copied" ? <Check /> : <Copy />}
+          </button>
+          <small role="status">{label === "Copy email" ? "" : label}</small>
+        </div>
+        <div className="row">
+          <small>© 2026 Abdur Rahman Ohi</small>
+          <div className="social">
+            <Social />
+            <a href="#top" aria-label="Back to top">
+              <ArrowUp />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

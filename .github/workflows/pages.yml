@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths-ignore: ['README.md', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '27 3 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +24,11 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
+      - run: node stats.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run build
+      - run: node verify.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

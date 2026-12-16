@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350">
+ <defs>
+ <radialGradient id="b" r=".77"><stop stop-color="#574177"/><stop offset="1" stop-color="#1c1732"/></radialGradient>
+ <linearGradient id="a" x2="0.15" y2="1"><stop stop-color="#cfb2ff"/><stop offset="1" stop-color="#574177"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#cfb2ff" opacity=".14" fill="none"/></pattern>
+ <filter id="blur" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+ <path fill="url(#b)" d="M0 0h640v350H0z"/><path fill="url(#grid)" d="M0 0h640v350H0z"/>
+ <g color="#cfb2ff" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="322" cy="289" rx="203" ry="18" fill="#100e21" opacity=".6" filter="url(#blur)"/>
+<g transform="translate(140 119)">
+<path d="M0 0l21 -13h88l-21 13z" fill="white"/><path d="M88 0l21 -13v145l-21 13z" fill="#7555ae"/>
+<rect width="88" height="145" fill="#ece0ff"/>
+<g fill="#7555ae"><text x="44" y="37" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="21.119999999999997">TEA</text>
+<g transform="translate(44 91.35) scale(0.9263157894736842)"><circle r="27" opacity=".17"/><path d="M0 18Q-39 10 -24 -12Q-2 -10 0 18M0 18Q-4 -15 22 -24Q35 6 0 18Z"/></g>
+<path d="M15 128h58v2H15z"/></g>
+<g stroke="#dfd0ff" stroke-width="3"><path d="M-11 0v-25h23m82 0h26v25M-11 132v24h23m82 0h26v-24"/></g></g><g transform="translate(270 69)">
+<path d="M0 0l21 -13h110l-21 13z" fill="white"/><path d="M110 0l21 -13v202l-21 13z" fill="#573198"/>
+<rect width="110" height="202" fill="#c5a7ff"/>
+<g fill="#573198"><text x="55" y="37" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="26.4">OATS</text>
+<g transform="translate(55 127.26) scale(1.1578947368421053)"><circle r="27" opacity=".17"/><path d="M0 18Q-39 10 -24 -12Q-2 -10 0 18M0 18Q-4 -15 22 -24Q35 6 0 18Z"/></g>
+<path d="M15 185h80v2H15z"/></g>
+<g stroke="#dfd0ff" stroke-width="3"><path d="M-11 0v-25h23m104 0h26v25M-11 189v24h23m104 0h26v-24"/></g></g><g transform="translate(414 139)">
+<path d="M0 0l21 -13h80l-21 13z" fill="white"/><path d="M80 0l21 -13v120l-21 13z" fill="#975a29"/>
+<rect width="80" height="120" fill="#ffe0b2"/>
+<g fill="#975a29"><text x="40" y="37" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="19.2">MILK</text>
+<g transform="translate(40 75.6) scale(0.8421052631578947)"><circle r="27" opacity=".17"/><path d="M0 18Q-39 10 -24 -12Q-2 -10 0 18M0 18Q-4 -15 22 -24Q35 6 0 18Z"/></g>
+<path d="M15 103h50v2H15z"/></g>
+<g stroke="#ffcb83" stroke-width="3"><path d="M-11 0v-25h23m74 0h26v25M-11 107v24h23m74 0h26v-24"/></g></g>
+<path d="M78 165H562" stroke="#fff" stroke-width="4" filter="url(#blur)"/><path d="M78 165H562" stroke="#f3ecff" stroke-width="2"/></g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350">
+ <defs>
+ <radialGradient id="b" r=".77"><stop stop-color="#335f7d"/><stop offset="1" stop-color="#152733"/></radialGradient>
+ <linearGradient id="a" x2="0.15" y2="1"><stop stop-color="#a4ddff"/><stop offset="1" stop-color="#335f7d"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#a4ddff" opacity=".14" fill="none"/></pattern>
+ <filter id="blur" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+ <path fill="url(#b)" d="M0 0h640v350H0z"/><path fill="url(#grid)" d="M0 0h640v350H0z"/>
+ <g color="#a4ddff" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(320 175) rotate(-7)"><rect x="-183" y="-108" width="366" height="216" rx="9" fill="#102838" stroke="currentColor" stroke-width="2"/>
+<rect x="0" y="-108" width="183" height="216" rx="5" fill="#e6f2fc"/>
+<path stroke="#ffac81" d="M-157 -79h85" stroke-width="6"/><path stroke="currentColor" d="M-157 -62h120" stroke-width="6"/><path stroke="currentColor" d="M-157 -45h61" stroke-width="6"/><path stroke="#ffac81" d="M-157 -28h101" stroke-width="6"/><path stroke="currentColor" d="M-157 -11h57" stroke-width="6"/><path stroke="currentColor" d="M-157 6h85" stroke-width="6"/><path stroke="#ffac81" d="M-157 23h120" stroke-width="6"/><path stroke="currentColor" d="M-157 40h61" stroke-width="6"/><path stroke="currentColor" d="M-157 57h101" stroke-width="6"/><path stroke="#ffac81" d="M-157 74h57" stroke-width="6"/>
+<text x="91" y="12" fill="#122e41" font-family="serif" font-style="italic" font-size="40" text-anchor="middle">E = mc²</text></g></g></svg>
