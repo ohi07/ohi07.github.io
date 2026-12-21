@@ -1,0 +1,133 @@
+% Standalone public CV. Compile twice with XeLaTeX. No external assets required.
+% The links use the portfolio paths and the GitHub repository names as published.
+\documentclass[a4paper,10pt]{article}
+\usepackage[left=17mm,right=17mm,top=14mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{fontspec,xcolor,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Abdur Rahman Ohi | Curriculum Vitae},
+ pdfsubject={Software development and machine learning research},pdfauthor={Abdur Rahman Ohi},pdfdisplaydoctitle=true}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Lato}{\setmainfont{Lato}}{\IfFontExistsTF{Lato-Regular.ttf}{\setmainfont{Lato-Regular.ttf}[BoldFont=Lato-Bold.ttf,ItalicFont=Lato-Italic.ttf]}{\setmainfont{TeX Gyre Heros}}}
+\definecolor{Ink}{HTML}{112C3C}
+\definecolor{Body}{HTML}{223948}
+\definecolor{Teal}{HTML}{006C62}
+\definecolor{Copper}{HTML}{994822}
+\definecolor{Soft}{HTML}{435E6B}
+\definecolor{Mist}{HTML}{BDD2D3}
+\definecolor{Paper}{HTML}{EFF7F6}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.55pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{Mist}\leaders\hrule height \footrulewidth\hfill}\vskip4pt}
+\fancyfoot[L]{\color{Soft}\fontsize{9}{11}\selectfont Abdur Rahman Ohi\quad\textcolor{Teal}{\href{https://ohi07.github.io/}{ohi07.github.io}}}
+\fancyfoot[R]{\small\color{Teal}\bfseries 0\thepage\ \textcolor{Soft}{/ 02}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\raggedright\raggedbottom\hyphenpenalty=10000\exhyphenpenalty=10000
+\newcommand{\score}[3]{\parbox[t]{.326\linewidth}{\centering{\bfseries\fontsize{15}{18}\selectfont\color{#1}#2\par}\vspace{1pt}{\fontsize{9.5}{11.5}\selectfont\color{Body}#3\par}}}
+\newcommand{\bodyfont}{\fontsize{10.6}{13.55}\selectfont}
+\newcommand{\stripe}{\noindent\hbox to \linewidth{\color{Teal}\rule{0.22\linewidth}{2.6pt}\color{Copper}\rule{0.04\linewidth}{2.6pt}\color{Ink}\leaders\hrule height 2.6pt\hfill}\par}
+\newcommand{\topic}[1]{\par\vspace{12pt}\noindent{\color{Teal}\bfseries\fontsize{11}{13}\selectfont\addfontfeatures{LetterSpace=6}\MakeUppercase{#1}}\enspace\textcolor{Mist}{\leaders\hrule height .7pt\hfill\kern0pt}\par\vspace{5pt}}
+\newcommand{\cvbold}[1]{\textcolor{Ink}{\textbf{#1}}}
+\newcommand{\urltext}[2]{\href{#1}{\textcolor{Teal}{#2}}}
+\newcommand{\gh}[2]{\urltext{https://github.com/ohi07/#1}{\textbf{#2}}}
+\newcommand{\vay}[2]{\urltext{https://github.com/vaytechlounge/#1}{\textbf{#2}}}
+\newcommand{\sep}{\hspace{6pt}\textcolor{Copper}{\textbullet}\hspace{6pt}}
+\newcommand{\itemtitle}[2]{\par{\fontsize{11.8}{14}\selectfont\cvbold{#1}}\hfill{\fontsize{9.7}{12}\selectfont\color{Soft}#2}\par\nobreak\vspace{2pt}}
+\newcommand{\project}[4]{\itemtitle{\gh{#1}{#2}\enspace{\normalfont\fontsize{10.5}{12}\selectfont\textcolor{Soft}{#3}}}{#4}}
+\newcommand{\entrygap}{\par\vspace{6pt}}
+\newcommand{\briefitem}[2]{\par\noindent\hangindent=0pt #1\enspace #2\par\vspace{4pt}}
+\newcommand{\skill}[2]{\par\hangindent=93pt\noindent\makebox[93pt][l]{\cvbold{#1}}#2\par\vspace{3.2pt}}
+\begin{document}
+\color{Body}\bodyfont
+\stripe\vspace{10pt}
+{\fontsize{29}{33}\selectfont\bfseries\color{Ink}Abdur Rahman \textcolor{Teal}{Ohi}}\hfill{\color{Soft}Dhaka, Bangladesh}\par
+\vspace{5pt}
+{\fontsize{14.2}{17}\selectfont\bfseries\color{Ink}Software Developer and Machine Learning Researcher}\par
+\vspace{7pt}
+{\fontsize{9.85}{12}\selectfont
+\urltext{mailto:arohi.raj6203@gmail.com}{arohi.raj6203@gmail.com}\sep
+\urltext{https://ohi07.github.io/}{ohi07.github.io}\sep
+\urltext{https://github.com/ohi07}{github.com/ohi07}\sep
+\urltext{https://www.linkedin.com/in/abdur-rahman-ohi}{linkedin.com/in/abdur-rahman-ohi}}\par
+\vspace{10pt}
+I build open-source tools for Bengali OCR and machine learning experiments with Python, PyTorch and React. At BRAC University, I study how image quality affects computer vision models.
+
+\topic{Selected software projects}
+\project{BanglaLens}{BanglaLens}{Offline Bengali and English OCR}{Tesseract · FastAPI · React}
+Built a local workspace for extracting fields and tables from scanned documents. Added automatic masking and manual review before export to searchable PDF, JSON or text.
+\entrygap
+\project{ModelForge}{ModelForge}{Neural network benchmarking}{PyTorch · ONNX Runtime}
+Reduced ONNX file size by 66\% with dynamic INT8 at unchanged accuracy (97.22\% on 360 test digits). Median latency rose from 8.10 to 11.58 microseconds on one CPU thread.
+\entrygap
+\project{SimuCity}{SimuCity}{Traffic signal simulation in Dhaka}{SUMO · Python · React}
+Compared five controllers across 15 simulations of four Dhanmondi junctions. Adaptive rules produced the lowest mean delay per request, while fixed signals completed the most trips.
+\entrygap
+\project{DataLens}{DataLens}{Spreadsheet analysis in the browser}{JavaScript · Vite · Canvas}
+Built a CSV and Excel explorer that keeps files on the user’s device. Users can flag duplicates, filter out missing values, inspect a histogram and export the filtered rows. \urltext{https://datalens-opal.vercel.app/}{\textbf{Live demo}}
+
+\topic{Research experience}
+\itemtitle{Undergraduate group thesis \enspace\urltext{https://ohi07.github.io/research/umctta/}{UMCTTA}}{BRAC University · June 2026}
+{\itshape Unified Meta-Learning Framework for Continual Test-Time Adaptation of Multi-Modal Vision Foundation Models Under Compound Distribution Shifts}\par\vspace{3pt}
+Co-authored a study combining CLIP and DINOv2 features through lightweight adapters and attention. Compared three update strategies on CIFAR-10-C, using first-order MAML to learn a rate for each layer.\par\vspace{5pt}
+{\color{Soft}\fontsize{9.8}{12}\selectfont Mean accuracy across six pairs of image corruptions on CIFAR-10-C · Single seed}\par\vspace{3pt}
+{\setlength{\fboxsep}{6pt}\noindent\colorbox{Paper}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{%
+\score{Teal}{81.74\%}{No adaptation}\score{Copper}{40.60\%}{Fixed-rate adaptation}\score{Teal}{81.73\%}{Meta-learned rates}}}}\par\vspace{5pt}
+In a continual stream, accuracy fell from \cvbold{90.66\%} without updates to \cvbold{10.87\%} with fixed-rate adaptation.
+\entrygap
+\itemtitle{\gh{CSE791-Retail-Robustness}{Retail product recognition}}{MSc group study · Ongoing}
+Audited 734 images and prepared a 586-image pilot across nine products. Under severe blur, targeted augmentation raised mean validation accuracy from 65.08\% to \cvbold{83.81\%} across three seeds. We saw no gain on clean images and reserved 54 images for testing.
+\entrygap
+\itemtitle{Self-supervised learning on Hyper-Kvasir}{In progress}
+Comparing masked reconstruction and contrastive learning, separately and jointly, on endoscopy images.
+
+\entrygap
+\itemtitle{\gh{PrivacyLens}{PrivacyLens}}{MSc team study · December 2026}
+Compared 54 Google Play Data Safety entries with five apps’ privacy policies. We found 39 matching descriptions, seven ambiguous entries and eight without a specific explanation.
+\topic{Education · BRAC University}
+
+MSc in Computer Science and Engineering \hfill October 2026 – Present\par
+BSc in Computer Science and Engineering \hfill May 2022 – May 2026\par
+\newpage
+\fontsize{10.4}{13}\selectfont
+
+\stripe\vspace{9pt}
+{\fontsize{17}{20}\selectfont\bfseries\color{Ink}Abdur Rahman \textcolor{Teal}{Ohi}}\hfill
+\urltext{https://github.com/ohi07?tab=repositories}{github.com/ohi07}\par
+\topic{Technical skills}
+\skill{Programming}{Python, C, C++, JavaScript, TypeScript, SQL}
+\skill{Web and APIs}{FastAPI, Django, Node.js, React, Vite, Streamlit, REST APIs, WebSockets, HTML, CSS}
+\skill{Data and search}{PostgreSQL, MySQL, MariaDB, SQLite, Qdrant, Neo4j, FAISS}
+\skill{Machine learning}{PyTorch, scikit-learn, OpenCV, ONNX, YOLO, CLIP, DINOv2, EfficientNet, ResNet, MAML, self-supervised learning, retrieval-augmented generation, LangGraph, Ollama}
+\skill{Analysis}{pandas, NumPy, Matplotlib, Seaborn, statistical modeling and visualization}
+\skill{Tools}{Docker, Docker Compose, GitHub Actions, Git, FFmpeg, yt-dlp, LaTeX, PyOpenGL, GLUT}
+\skill{Languages}{Bangla and English}
+
+\topic{Computer vision and research tools}
+\project{ReproLab}{ReproLab}{Experiment tracking}{PyTorch · PostgreSQL · Plotly}
+Built a dashboard for planning multi-seed experiments, recovering checkpoints and exporting tables. Paired each method with its baseline on shared seeds and reported the number of runs behind each metric.
+\entrygap
+\project{ChampSearch}{ChampSearch}{Document search and claim verification}{FastAPI · Qdrant · Neo4j}
+Combined keyword, vector, page image and graph retrieval for PDFs. Added a local model to check whether cited passages support a claim and a tool to compare three retrieval strategies.
+\entrygap
+\project{RetailVision}{RetailVision}{Photo-based checkout prototype}{PyTorch · YOLO · FAISS}
+Used YOLO to locate packages, ResNet-50 to encode each crop and FAISS to find matching catalog images. Linked each detection to a basket row so shoppers can correct uncertain matches before checkout.
+\entrygap
+\project{ResearchVault}{ResearchVault}{Local paper library}{PostgreSQL · Ollama · React · Streamlit}
+Linked each search result to its source PDF page. Added keyword search, local embeddings and a citation graph that connects papers through Crossref reference DOIs.
+\entrygap
+\project{LaTeXuno}{LaTeXuno}{Local writing environment}{Python · LaTeX · JavaScript}
+Built an editor that compiles multi-file projects and displays the PDF and build log beside the source. Dropping a figure into the editor inserts the markup at the cursor with the chosen width and caption.
+
+\topic{Systems and web applications}
+\briefitem{\gh{PacketGaze}{PacketGaze}}{Trained an autoencoder on benign traffic. Built a console to inspect reconstruction errors and preview how an alert threshold affects precision, recall and false positives.}
+\briefitem{\gh{GoGig}{GoGig}}{Connected bids to orders, Stripe test checkout and delivery approval on a freelance marketplace. Streamed chat and support updates over authenticated connections.}
+\briefitem{\vay{VAY-Monitor}{VAY Monitor}}{Streamed CPU, memory and NVIDIA GPU metrics to a React dashboard over WebSockets. Added SQLite history, threshold alerts and CSV exports.}
+\briefitem{\vay{VAY-Desk}{VAY Desk}}{Built an IT helpdesk and equipment register with staff tickets and administrator access. Packaged React, FastAPI and PostgreSQL with Docker Compose and added GitHub Actions checks.}
+\briefitem{\vay{VAY-Drive}{VAY Drive}}{Built a self-hosted file manager with separate member drives and trash recovery. Stored files in MinIO and metadata in PostgreSQL, with a transactional migration from SQLite.}
+\briefitem{\gh{Admeme}{Admeme} and \gh{Admeme-Fluxer}{Admeme for Fluxer}}{Built Python community bots with server-specific role rewards, moderation logs and voice activity tracking. The Fluxer edition is in offline testing.}
+
+\topic{Technical writing}
+\urltext{https://ohi07.github.io/writing/privacy-labels/}{\textbf{What does a missing privacy disclosure tell us?}}\hfill Research note\par\vspace{3pt}
+\urltext{https://ohi07.github.io/writing/duplicate-images/}{\textbf{What a duplicate image can hide}}\hfill Research note\par\vspace{3pt}
+\urltext{https://ohi07.github.io/writing/alert-thresholds/}{\textbf{When a better ranking produces worse alerts}}\hfill Engineering note
+\end{document}

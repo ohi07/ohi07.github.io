@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350">
+<defs>
+<radialGradient id="bg" r=".76"><stop stop-color="#15695d"/><stop offset="1" stop-color="#07232e"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="#84ffe0" opacity=".13"/></pattern>
+<filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<path d="M0 0H640V350H0Z" fill="url(#bg)"/><path d="M0 0H640V350H0Z" fill="url(#grid)"/>
+<g color="#84ffe0" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<g transform="translate(314 173) rotate(-8)" stroke="currentColor">
+<rect x="-99" y="-126" width="190" height="246" rx="10" fill="#0f3235" opacity=".32" transform="rotate(-10)"/>
+<rect x="-93" y="-120" width="190" height="246" rx="10" fill="#0c343b" opacity=".63" transform="rotate(-5)"/>
+<path d="M-80 -123H65L103 -85V117Q103 127 93 127H-80Q-90 127 -90 117V-113Q-90 -123 -80 -123Z" fill="#123f41" stroke-width="2.5"/>
+<path d="M65 -123V-85H103" fill="#22645f" stroke-width="2"/>
+<path d="M-65 -94H19M-65 -76H-4M-65 51H72M-65 71H43M-65 91H12" stroke-width="6" opacity=".54"/>
+<rect x="-65" y="-48" width="77" height="77" rx="5" fill="#184e52" stroke-dasharray="4 5"/>
+<path d="M398 82Q316 82 244.5 114.0Q173 146 115.5 222.0Q58 298 15 428L140 463Q172 370 207.0 311.0Q242 252 287.0 224.5Q332 197 392 197Q463 197 496.5 224.0Q530 251 530 298Q530 336 509.5 357.5Q489 379 457 379Q435 379 423.0 368.0Q411 357 411 339Q411 323 418 304L294 286Q286 305 282.0 323.0Q278 341 278 354Q278 390 291.5 415.0Q305 440 327 456Q310 493 260 512H-10V622H970V512H874V0H742Q718 44 677.5 78.5Q637 113 596 138Q564 112 515.0 97.0Q466 82 398 82ZM662 283Q662 251 653 222Q710 184 745 146Q742 178 742 217V512H426Q439 500 448 486Q515 484 562.5 457.0Q610 430 636.0 385.0Q662 340 662 283Z" transform="translate(-56 10) scale(.065 -.065)" stroke="none" fill="currentColor"/>
+<text x="30" y="12" font-family="sans-serif" font-size="59" font-weight="600" stroke="none" fill="#ffba83">A</text></g>
+<path d="M118 183H522" stroke="currentColor" stroke-width="13" filter="url(#soft)"/>
+<path d="M118 183H522" stroke="#ccfff5" stroke-width="3"/>
+<path d="M116 127V96H147M493 96H524V127M116 227V258H147M493 258H524V227" stroke="currentColor" stroke-width="4"/>
+</g></svg>

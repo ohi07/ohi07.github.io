@@ -19,9 +19,9 @@ export default function Home() {
             </h1>
             <p className="role">Software Developer &amp; ML Researcher</p>
             <p className="lede">
-              I study when vision models should adapt to unfamiliar images. I
-              build open-source tools for analyzing data, searching papers and
-              writing in LaTeX.
+              I study how vision models respond to blur, low light and other
+              changes in an image. I build open-source tools for reading Bengali
+              documents, comparing models and reproducing experiments.
             </p>
             <div className="actions">
               <a className="btn primary" href={thesisPath}>
@@ -88,6 +88,20 @@ export default function Home() {
           </div>
           <details>
             <summary>
+              PrivacyLens <small>MSc team study · December 2026</small>
+            </summary>
+            <p>
+              We checked 54 Google Play Data Safety entries against the privacy
+              policies of five popular apps in Bangladesh. We found matching
+              descriptions for 39 entries, unclear wording for seven and no
+              specific explanation for eight.
+            </p>
+            <a className="textlink" href="/writing/privacy-labels/">
+              How we interpreted the gaps <ArrowRight />
+            </a>
+          </details>
+          <details>
+            <summary>
               Self-supervised learning on Hyper-Kvasir{" "}
               <small>In progress</small>
             </summary>
@@ -126,16 +140,20 @@ export default function Home() {
                 light and occlusion affect product recognition.
               </p>
               <p>
-                I also build software around the way I work. I made{" "}
-                <a href="/projects/ResearchVault/">ResearchVault</a> to trace a
-                search result back to a specific page and{" "}
-                <a href="/projects/LaTeXuno/">LaTeXuno</a> to put figures into
-                papers without hand-writing the markup.
+                I built <a href="/projects/ResearchVault/">ResearchVault</a> to
+                find the page behind a citation and{" "}
+                <a href="/projects/ReproLab/">ReproLab</a> to keep track of
+                which training runs went into a table. For a different kind of
+                experiment, I use <a href="/projects/SimuCity/">SimuCity</a> to
+                test traffic signals on streets in Dhanmondi.
               </p>
               <p>
-                I work mainly with Python, PyTorch, Django, React and SQL. My
-                other projects range from a freelance marketplace to music
-                generation and 3D graphics.
+                I also develop open-source software at{" "}
+                <a href="https://vaytechlounge.github.io/">
+                  VAY Tech &amp; Lounge
+                </a>
+                . The projects cover system monitoring, IT support and
+                self-hosted file storage.
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />

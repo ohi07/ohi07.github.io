@@ -2,6 +2,7 @@
 import stats from "./stats.json";
 import { useEffect, useState } from "react";
 import {
+  Search,
   Menu,
   X,
   ArrowUpRight,
@@ -14,6 +15,7 @@ import {
   Mail,
 } from "lucide-react";
 import {
+  repository,
   results,
   thesisMethods,
   archive,
@@ -138,13 +140,48 @@ export function Social() {
 }
 export function Work() {
   const [filter, set] = useState("All");
+  const [query, search] = useState("");
+  const term = query.trim().toLowerCase();
+  const browsing = filter === "All" && !term;
+  const matches = (category: string, ...fields: string[]) =>
+    (filter === "All" || category === filter) &&
+    fields.join(" ").toLowerCase().includes(term);
+  const cards = projects.filter((p) =>
+    matches(p.category, p.title, p.intro, ...p.stack, ...p.detail),
+  );
+  const rows = archive.filter((p) =>
+    matches(p.category, p.title, p.description, p.repo ?? ""),
+  );
+  const count = cards.length + rows.length;
+  const limit = browsing ? 6 : cards.length;
+  const more = [
+    ...cards
+      .slice(limit)
+      .map((p) => ({
+        title: p.title,
+        description: p.intro,
+        href: "/projects/" + p.slug + "/",
+        local: true,
+      })),
+    ...rows.map((p) => ({
+      title: p.title,
+      description: p.description,
+      href: p.repo ? repository(p.repo) : "",
+      local: false,
+    })),
+  ];
+  const reset = () => {
+    set("All");
+    search("");
+  };
+  const demo = projects.find((p) => p.slug === "DataLens")?.demo;
   return (
     <section id="projects">
       <div className="heading">
         <h2>
-          Selected projects<span>.</span>
+          Projects<span>.</span>
         </h2>
-        <div className="filters">
+        <div className="filters" role="group" aria-label="Project categories">
           {["All", "ML", "Web", "Tools", "Graphics"].map((f) => (
             <button key={f} aria-pressed={filter === f} onClick={() => set(f)}>
               {f === "ML" ? "AI & ML" : f}
@@ -152,47 +189,62 @@ export function Work() {
           ))}
         </div>
       </div>
-      <div className="grid">
-        {projects
-          .filter((p) => filter === "All" || filter === p.category)
-          .map((p) => (
-            <article key={p.slug}>
-              <a href={"/projects/" + p.slug + "/"}>
-                <img
-                  className="cover"
-                  src={"/" + p.slug + ".svg"}
-                  alt=""
-                  width="640"
-                  height="350"
-                />
-                <div className="info">
-                  <h3>
-                    {p.title}
-                    <ArrowUpRight />
-                  </h3>
-                  <p>{p.intro}</p>
-                  <div className="tags">
-                    {p.stack.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </a>
-            </article>
-          ))}
+      <div className="project-search">
+        <label>
+          <Search aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Search projects"
+            placeholder="Search by project or technology"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+        <small role="status">
+          {count} {count === 1 ? "project" : "projects"}
+        </small>
       </div>
-      <ProjectArchive filter={filter} key={filter} />
+      {!count && <p>No matches. Try another name or clear the filters.</p>}
+      <div className="grid">
+        {cards.slice(0, limit).map((p) => (
+          <article key={p.slug}>
+            <a href={"/projects/" + p.slug + "/"}>
+              <img
+                className="cover"
+                loading="lazy"
+                src={"/" + p.slug + ".svg"}
+                alt=""
+                width="640"
+                height="350"
+              />
+              <div className="info">
+                <h3>
+                  {p.title}
+                  <ArrowUpRight />
+                </h3>
+                <p>{p.intro}</p>
+                <div className="tags">
+                  {p.stack.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+      {more.length > 0 && <ProjectArchive collapsed={browsing} rows={more} />}
       <div className="row">
-        {filter === "All" ? (
+        {browsing ? (
           <a className="textlink" href={github + "?tab=repositories"}>
-            All {stats.repos} repositories <ArrowUpRight />
+            {stats.repos} personal repositories <ArrowUpRight />
           </a>
         ) : (
-          <button className="textlink" onClick={() => set("All")}>
+          <button className="textlink" onClick={reset}>
             Show all projects <ArrowRight />
           </button>
         )}
-        <a href={projects[0].demo} className="textlink">
+        <a href={demo} className="textlink">
           Try DataLens <ArrowUpRight />
         </a>
       </div>
@@ -314,14 +366,19 @@ export function ThesisChart() {
     </div>
   );
 }
-function ProjectArchive({ filter }: { filter: string }) {
-  const list = archive.filter((p) => filter === "All" || p.category === filter);
-  const rows = list.map((p) => (
+function ProjectArchive({
+  collapsed,
+  rows,
+}: {
+  collapsed: boolean;
+  rows: { title: string; description: string; href: string; local: boolean }[];
+}) {
+  const entries = rows.map((p) => (
     <div className="archive-row" key={p.title}>
       <h3>
-        {p.repo ? (
-          <a href={github + "/" + p.repo}>
-            {p.title} <ArrowUpRight />
+        {p.href ? (
+          <a href={p.href}>
+            {p.title} {p.local ? <ArrowRight /> : <ArrowUpRight />}
           </a>
         ) : (
           p.title
@@ -330,14 +387,14 @@ function ProjectArchive({ filter }: { filter: string }) {
       <p>{p.description}</p>
     </div>
   ));
-  return filter === "All" ? (
+  return collapsed ? (
     <details className="archive">
       <summary>
-        More projects <small>{list.length} in the archive</small>
+        More projects <small>{rows.length} in the archive</small>
       </summary>
-      {rows}
+      {entries}
     </details>
   ) : (
-    <div className="archive">{rows}</div>
+    <div className="archive">{entries}</div>
   );
 }

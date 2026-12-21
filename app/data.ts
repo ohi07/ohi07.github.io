@@ -9,7 +9,64 @@ export const metrics = [
   { label: "Occlusion", values: [79.37, 83.81, 83.49] },
   { label: "Clean", values: [96.19, 96.83, 95.87] },
 ];
+export const vay = "https://github.com/vaytechlounge";
+export const repository = (slug: string) =>
+  (["VAY-Monitor", "VAY-Desk", "VAY-Drive"].includes(slug) ? vay : github) +
+  "/" +
+  slug;
 export const projects = [
+  {
+    slug: "BanglaLens",
+    title: "BanglaLens",
+    category: "ML",
+    stack: ["Tesseract", "FastAPI", "React"],
+    intro:
+      "Extract tables from Bengali and English scans and create searchable PDFs offline.",
+    detail: [
+      "A bilingual invoice can put a Bengali description, an English product code and a price on the same line. BanglaLens lets you check the extracted table against the scan before exporting it as JSON, plain text or a searchable PDF.",
+      "Recognition runs locally. The first pass masks lines that appear to contain details such as phone numbers or email addresses. Since OCR can miss a digit or a whole line, the reader can review each page and draw additional masks before sharing it.",
+      "The sample invoice doubles as a regression test. I compare the clean page with a noisy version and a smaller copy, checking both transcription errors and whether the table survives the scan.",
+    ],
+  },
+  {
+    slug: "SimuCity",
+    title: "SimuCity",
+    category: "Tools",
+    stack: ["SUMO", "Python", "React"],
+    intro:
+      "Compare five ways to control traffic lights at four junctions in Dhanmondi, Dhaka.",
+    detail: [
+      "What happens to a signal plan when a road closes and an ambulance needs to get through? SimuCity replays those events on a small street network from OpenStreetMap. The dashboard and the command-line experiments use the same SUMO simulation.",
+      "I compared fixed timing, adaptive rules and three learned controllers. Each faced the same traffic requests across three seeds. Adaptive rules had the lowest mean delay at 42.43 seconds per request. Fixed signals completed the most trips, averaging 187.3 per run.",
+      "The two measures answer different questions. Delay includes vehicles still waiting to enter the network. Completed trips count only those that reach their destination. These 15 short simulations describe one scenario, and the learned controllers trained without incidents.",
+    ],
+  },
+  {
+    slug: "ModelForge",
+    title: "ModelForge",
+    category: "ML",
+    stack: ["PyTorch", "ONNX", "Python"],
+    intro:
+      "Measure what changes in file size, accuracy and inference time when you compress a classifier.",
+    detail: [
+      "On 360 held-out handwritten digits, the full-precision ONNX model and its INT8 version both reached 97.22% accuracy. Quantization cut the file from 73.67 KiB to 24.82 KiB. Median inference time went up from 8.10 to 11.58 microseconds.",
+      "That result came from one CPU thread, one image per batch and 200 timed batches after 20 warm-ups. I built ModelForge to keep those settings beside the results so someone choosing a model can repeat the comparison on their own hardware.",
+      "The dashboard also compares pruning and distillation. Each experiment saves the model files, a CSV table and a JSON report with layer shapes and parameter counts.",
+    ],
+  },
+  {
+    slug: "ReproLab",
+    title: "ReproLab",
+    category: "Tools",
+    stack: ["PyTorch", "PostgreSQL", "Plotly"],
+    intro:
+      "Plan training runs across random seeds, resume from checkpoints and export comparison tables.",
+    detail: [
+      "Suppose a baseline finishes three training runs and a new method finishes two. Comparing their averages can mix the effect of the method with the choice of random seed. ReproLab pairs runs by seed for each metric and records which pairs contributed.",
+      "The dashboard keeps the training environment, checkpoints and metric history together. If a run stops, training can resume from a saved epoch under the same run ID. A recovery test compares the resulting weights with an uninterrupted run.",
+      "The bundled Hyper-Kvasir dashboard uses synthetic data to demonstrate the workflow. Real experiments appear separately, with a count of completed seeds beside each summary.",
+    ],
+  },
   {
     slug: "DataLens",
     title: "DataLens",
@@ -20,6 +77,19 @@ export const projects = [
     detail: [
       "A single duplicate sale can inflate a total. A blank cell can quietly change an average. I built DataLens to make both visible before someone starts analyzing a spreadsheet.",
       "Open the sample data and remove duplicates. Ten sales records become nine. Hide incomplete rows and eight remain. The histogram and summary update as you filter, so you can see the effect of each decision before exporting a CSV.",
+    ],
+  },
+  {
+    slug: "ResearchVault",
+    title: "ResearchVault",
+    category: "Tools",
+    stack: ["PostgreSQL", "Ollama", "React"],
+    intro:
+      "Search your papers and follow an answer back to the original PDF page.",
+    detail: [
+      "A search result is useful to me only if I can check the passage in context. ResearchVault stores page references alongside text from a personal collection of research papers.",
+      "The workspace supports keyword search and optional local embeddings. A reader can narrow a query to one paper, inspect matching passages, open the source page and save notes. The React and Streamlit interfaces share a PostgreSQL database.",
+      "In version 0.5, I can follow a citation from one paper to another in my library. The graph uses Crossref reference DOIs, so a missing edge can simply mean a paper lacks reference metadata.",
     ],
   },
   {
@@ -46,18 +116,6 @@ export const projects = [
     ],
   },
   {
-    slug: "ResearchVault",
-    title: "ResearchVault",
-    category: "Tools",
-    stack: ["PostgreSQL", "Ollama", "React"],
-    intro:
-      "Search your papers and follow an answer back to the original PDF page.",
-    detail: [
-      "A search result is useful to me only if I can check the passage in context. ResearchVault stores page references alongside text from a personal collection of research papers.",
-      "The workspace supports keyword search and optional local embeddings. A reader can narrow a query to one paper, inspect matching passages, open the source page and save notes. The React and Streamlit interfaces share a PostgreSQL database.",
-    ],
-  },
-  {
     slug: "LaTeXuno",
     title: "LaTeXuno",
     category: "Web",
@@ -81,6 +139,20 @@ export const projects = [
   },
 ];
 export const posts = [
+  {
+    slug: "privacy-labels",
+    title: "What does a missing privacy disclosure tell us?",
+    topic: "Android privacy",
+    tag: "Research note",
+    body: [
+      "ShareKaro’s Google Play label lists approximate and precise location. Its privacy policy mentions network type and device identifiers. Would you count those passages as an explanation of location collection?",
+      "Our BRAC University team faced that question while reviewing five apps from Bangladesh’s Top Free chart on 17 December 2026. We treated each type of data an app said it collected or shared as one entry. Then we looked for a passage that described the same practice.",
+      "Of 54 entries, 39 had a matching description. Seven were ambiguous. For eight, including the two location entries, we couldn’t locate a specific explanation. Six of those eight came from ShareKaro.",
+      "The distinction matters. A missing description tells a reader where the documents leave a question open. An explicit contradiction would require a policy to deny the same practice under the same conditions. We found no such denial. Determining what the apps actually transmitted would require a separate study of their behavior.",
+    ],
+    link: github + "/PrivacyLens",
+    action: "Read the report and review decisions",
+  },
   {
     slug: "duplicate-images",
     title: "What a duplicate image can hide",
@@ -147,6 +219,34 @@ export const results = [
   },
 ];
 export const archive = [
+  {
+    title: "PrivacyLens",
+    repo: "PrivacyLens",
+    category: "Tools",
+    description:
+      "A BRAC University team study comparing 54 Google Play Data Safety entries with five apps’ privacy policies. A Python script reproduces the tables from saved review decisions.",
+  },
+  {
+    title: "Admeme",
+    repo: "Admeme",
+    category: "Tools",
+    description:
+      "A Python Discord bot for moderation, voice activity and leveling. Each server chooses its own rules, rewards and log channels through slash commands.",
+  },
+  {
+    title: "Admeme for Fluxer",
+    repo: "Admeme-Fluxer",
+    category: "Tools",
+    description:
+      "An early Python bot for Fluxer with role rewards and a staff warning log. Offline tests simulate events and API calls. Live server testing is still pending.",
+  },
+  {
+    title: "RustJourney",
+    repo: "RustJourney",
+    category: "Tools",
+    description:
+      "My Rust learning log, starting with small programs and exercises on language fundamentals.",
+  },
   {
     title: "ChampSearch",
     repo: "ChampSearch",

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 const title =
   "Abdur Rahman Ohi — Software Developer & Computer Vision Researcher";
 const description =
-  "Abdur Rahman Ohi builds open-source research software and studies computer vision at BRAC University. Explore his work on test-time adaptation, image quality and data tools.";
+  "Abdur Rahman Ohi builds open-source research software and studies computer vision at BRAC University. Explore his work on test-time adaptation, Bengali OCR and reproducible machine learning.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ohi07.github.io"),
   title,

@@ -1,4 +1,4 @@
-import { posts, projects, github } from "../../data";
+import { posts, projects, repository } from "../../data";
 import { Nav, Footer } from "../../ui";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -7,7 +7,7 @@ const entries = [
     ...p,
     kind: "projects",
     body: p.detail,
-    link: github + "/" + p.slug,
+    link: repository(p.slug),
     action: "View source on GitHub",
     topic: p.stack.join(" · "),
   })),

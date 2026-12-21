@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350">
+<defs>
+<radialGradient id="bg" r=".76"><stop stop-color="#754327"/><stop offset="1" stop-color="#281a21"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" fill="none" stroke="#ffbc82" opacity=".13"/></pattern>
+<filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<path d="M0 0H640V350H0Z" fill="url(#bg)"/><path d="M0 0H640V350H0Z" fill="url(#grid)"/>
+<g color="#ffbc82" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<g transform="translate(114 74)"><path d="M0 100H40Q60 100 60 80V40Q60 20 80 20H410" stroke="currentColor" stroke-width="2.7" opacity=".72"/>
+<circle cx="112" cy="20" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="188" cy="20" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="264" cy="20" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="340" cy="20" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="410" cy="20" r="22" fill="#183b3a" stroke="#6bffda" stroke-width="3"/><path d="M400 20l7 7 13 -15" stroke="#6bffda" stroke-width="4"/><path d="M0 100H40Q60 100 60 100V100Q60 100 80 100H410" stroke="currentColor" stroke-width="2.7" opacity=".72"/>
+<circle cx="112" cy="100" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="188" cy="100" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="264" cy="100" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="340" cy="100" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="410" cy="100" r="22" fill="#183b3a" stroke="#6bffda" stroke-width="3"/><path d="M400 100l7 7 13 -15" stroke="#6bffda" stroke-width="4"/><path d="M0 100H40Q60 100 60 120V160Q60 180 80 180H410" stroke="currentColor" stroke-width="2.7" opacity=".72"/>
+<circle cx="112" cy="180" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="188" cy="180" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="264" cy="180" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="340" cy="180" r="9" stroke="currentColor" fill="#35221f" stroke-width="3"/>
+<circle cx="410" cy="180" r="22" fill="#183b3a" stroke="#6bffda" stroke-width="3"/><path d="M400 180l7 7 13 -15" stroke="#6bffda" stroke-width="4"/><circle cy="100" r="15" fill="currentColor"/><path d="M183 19V181" stroke="#ffdebb" stroke-dasharray="4 6" stroke-width="2"/><circle cx="188" cy="100" r="24" fill="#322221" stroke="currentColor" stroke-width="3"/><path d="M180 89V111L200 100Z" fill="currentColor"/></g>
+</g></svg>
