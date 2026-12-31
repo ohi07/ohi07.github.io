@@ -27,9 +27,9 @@ export default function Home() {
             </h1>
             <p className="role">Software Developer &amp; ML Researcher</p>
             <p className="lede">
-              I study when to trust a vision model’s predictions. I also build
-              LaTeXuno for writing research papers and BanglaLens for searching
-              Bengali and English documents.
+              I build web applications with Python, FastAPI, React and
+              PostgreSQL. My research focuses on computer vision and model
+              reliability using PyTorch.
             </p>
             <div className="actions">
               <a className="btn primary" href="#research">
@@ -159,38 +159,31 @@ export default function Home() {
           <div className="split">
             <div>
               <p>
-                I’m based in Dhaka, Bangladesh. I earned my BSc in Computer
-                Science and Engineering at BRAC University and stayed on for my
-                MSc. My thesis on model adaptation led me to study how blur, low
-                light and occlusion affect product recognition.
+                I’m a software developer based in Dhaka, Bangladesh. I earned my
+                BSc in Computer Science and Engineering at BRAC University,
+                where I’m now pursuing my MSc.
               </p>
               <p>
-                I build tools for two parts of my research routine. I use{" "}
-                <a href="/projects/LaTeXuno/">LaTeXuno</a> to write papers and
-                check for missing characters in PDFs, and{" "}
-                <a href="/projects/BanglaLens/">BanglaLens</a> to search Bengali
-                and English scans.
+                I maintain <a href="/projects/LaTeXuno/">LaTeXuno</a>, a local
+                editor for research papers, and built{" "}
+                <a href="/projects/BanglaLens/">BanglaLens</a> to extract
+                searchable text and tables from Bengali and English scans.
               </p>
               <p>
                 I founded{" "}
                 <a href="https://vaytechlounge.github.io/">
                   VAY Tech &amp; Lounge
-                </a>{" "}
-                and maintain{" "}
+                </a>
+                . I maintain{" "}
                 <a href="https://github.com/vaytechlounge/VAY-Engine">
                   VAY Engine
                 </a>
-                , a 2D game editor written in Rust. My next step for the
-                experimental 3D editor is to test whether edits survive saving
-                and reopening a scene.
-              </p>
-              <p>
-                For{" "}
+                , a game editor written in Rust, and built job monitoring and
+                cancellation for{" "}
                 <a href="https://github.com/vaytechlounge/VAY-Compute">
                   VAY Compute
                 </a>
-                , I built a terminal monitor and added job cancellation. I plan
-                to give each worker its own credentials.
+                , a distributed task scheduler.
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />
