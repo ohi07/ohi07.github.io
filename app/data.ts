@@ -56,7 +56,7 @@ export const projects = [
     detail: [
       "A LaTeX build can succeed even when a Bengali word disappears from the PDF. That is a particularly frustrating way to discover that a font is missing a character.",
       "LaTeXuno Doctor can build a one-page test file independently of the project. Its optional glyph check looks for missing characters, with guidance for Bengali, Arabic and Devanagari. The final visual check still matters, especially for letters that change shape when joined.",
-      "I maintain the editor with help from contributors. Recent changes on the main branch explain what to do when a citation list is empty and prevent a new figure from overwriting an existing image with the same filename. LaTeXuno is still in alpha.",
+      "Recent changes on the main branch explain what to do when a citation list is empty and prevent a new figure from overwriting an existing image with the same filename. LaTeXuno is still in alpha.",
     ],
   },
   {
@@ -347,11 +347,11 @@ export const archive = [
       "A freelance marketplace with bidding, order tracking, community discussions and support queues. The public alpha uses simulated payments.",
   },
   {
-    title: "Multi-genre music generation",
+    title: "CSE425 music generation",
     repo: "UNN-for-Multi-Genre-Music-Generation",
     category: "ML",
     description:
-      "A symbolic music project comparing recurrent autoencoders, variational models and a Transformer decoder on MIDI sequences.",
+      "An undergraduate course study comparing recurrent autoencoders, variational models and a Transformer decoder on MIDI sequences.",
   },
   {
     title: "WTCflix",
@@ -386,6 +386,13 @@ export const archive = [
     category: "ML",
     description:
       "A Python study of associations between lifestyle variables and obesity categories, with correlation plots and feature rankings.",
+  },
+  {
+    title: "Shooting Arena",
+    repo: "Shooting-Arena",
+    category: "Graphics",
+    description:
+      "My first Python game. I worked on a 3D practice arena with PyOpenGL and GLUT, including movement, collision detection and computer opponents.",
   },
   {
     title: "Shooting Arena 2.0",

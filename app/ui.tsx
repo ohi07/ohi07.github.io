@@ -153,16 +153,22 @@ export function Work() {
   const rows = archive.filter((p) =>
     matches(p.category, p.title, p.description, p.repo ?? ""),
   );
+  rows.sort(
+    (a, b) =>
+      a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
+  );
   const count = cards.length + rows.length;
   const limit = browsing ? 6 : cards.length;
   const more = [
     ...cards.slice(limit).map((p) => ({
+      category: p.category,
       title: p.title,
       description: p.intro,
       href: "/projects/" + p.slug + "/",
       local: true,
     })),
     ...rows.map((p) => ({
+      category: p.category,
       title: p.title,
       description: p.description,
       href: p.repo ? repository(p.repo) : "",
@@ -184,7 +190,7 @@ export function Work() {
         <div className="filters" role="group" aria-label="Project categories">
           {["All", "ML", "Web", "Tools", "Graphics"].map((f) => (
             <button key={f} aria-pressed={filter === f} onClick={() => set(f)}>
-              {f === "ML" ? "AI & ML" : f}
+              {f === "ML" ? "AI & ML" : f === "Graphics" ? "Games" : f}
             </button>
           ))}
         </div>
@@ -427,35 +433,54 @@ function ProjectArchive({
     title: string;
     description: string;
     href: string;
+    category: string;
     local: boolean;
     demo?: string;
   }[];
 }) {
-  const entries = rows.map((p) => (
-    <div className="archive-row" key={p.title}>
-      <h3>
-        {p.href ? (
-          <a href={p.href}>
-            {p.title} {p.local ? <ArrowRight /> : <ArrowUpRight />}
-          </a>
-        ) : (
-          p.title
-        )}
-      </h3>
-      <p>
-        {p.description}{" "}
-        {p.demo && (
-          <a className="textlink" href={p.demo}>
-            Try the alpha <ArrowUpRight size={15} />
-          </a>
-        )}
-      </p>
+  const ordered = [...rows].sort(
+    (a, b) =>
+      a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
+  );
+  const entries = ordered.map((p, i) => (
+    <div key={p.title}>
+      {ordered[i - 1]?.category !== p.category && (
+        <h3 className="archive-section meta">
+          {
+            {
+              Graphics: "Game development",
+              Tools: "Developer tools and systems",
+              Web: "Web applications",
+              ML: "Machine learning and data",
+            }[p.category]
+          }
+        </h3>
+      )}
+      <div className="archive-row" key={p.title}>
+        <h3>
+          {p.href ? (
+            <a href={p.href}>
+              {p.title} {p.local ? <ArrowRight /> : <ArrowUpRight />}
+            </a>
+          ) : (
+            p.title
+          )}
+        </h3>
+        <p>
+          {p.description}{" "}
+          {p.demo && (
+            <a className="textlink" href={p.demo}>
+              Try the alpha <ArrowUpRight size={15} />
+            </a>
+          )}
+        </p>
+      </div>
     </div>
   ));
   return collapsed ? (
     <details className="archive">
       <summary>
-        More projects <small>{rows.length} in the archive</small>
+        Browse by category <small>{rows.length} in the archive</small>
       </summary>
       {entries}
     </details>

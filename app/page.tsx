@@ -53,6 +53,11 @@ export default function Home() {
           <h2>
             Research<span>.</span>
           </h2>
+          <h3 className="studygroup">MSc course research</h3>
+          <p className="studyintro">
+            These three studies are part of my MSc coursework at BRAC
+            University. I plan to begin my MSc thesis soon.
+          </p>
           <div className="split study-block" id="crad-kd">
             <div>
               <div className="meta">CSE752 · Knowledge distillation</div>
@@ -92,6 +97,42 @@ export default function Home() {
             </div>
             <Chart />
           </div>
+          <div className="split study-block">
+            <div>
+              <div className="meta">CSE772 · Secure programming</div>
+              <h3>Do privacy policies explain what apps say they collect?</h3>
+              <p>
+                I helped review 54 Google Play disclosures across five apps. We
+                looked for a passage in each privacy policy describing the same
+                use of data. The review covered written disclosures only.
+              </p>
+              <a className="textlink" href="/writing/privacy-labels/">
+                Read the PrivacyLens findings <ArrowRight />
+              </a>
+            </div>
+            <div className="chart">
+              <div className="meta">54 disclosures · 5 apps</div>
+              {[
+                ["Matching description", 39],
+                ["Ambiguous wording", 7],
+                ["No specific explanation", 8],
+              ].map(([label, n]) => (
+                <div key={label} className="metric" style={{ marginTop: 18 }}>
+                  <div>
+                    {label}
+                    <b>{n}</b>
+                  </div>
+                  <div className="track">
+                    <div style={{ width: (Number(n) / 54) * 100 + "%" }} />
+                  </div>
+                </div>
+              ))}
+              <a className="textlink" href={github + "/PrivacyLens"}>
+                Report and review data <ArrowRight />
+              </a>
+            </div>
+          </div>
+          <h3 className="studygroup">Undergraduate research</h3>
           <div className="split thesis-feature last-study">
             <div>
               <div className="meta">Undergraduate thesis · 2026</div>
@@ -111,21 +152,37 @@ export default function Home() {
             </div>
             <ThesisChart />
           </div>
-          <details>
-            <summary>
-              PrivacyLens <small>MSc team study · December 2026</small>
-            </summary>
+          <div className="study-note">
+            <div className="meta">CSE425 · Neural networks</div>
+            <h3>Learning musical patterns from MIDI</h3>
             <p>
-              We checked 54 Google Play Data Safety entries against the privacy
-              policies of five popular apps in Bangladesh. We found matching
-              descriptions for 39 entries, unclear wording for seven and no
-              specific explanation for eight.
+              I explored how different neural networks represent rhythm and note
+              sequences. I compared an LSTM autoencoder, a variational
+              autoencoder and a Transformer decoder against random and Markov
+              baselines. The project also used human ratings to guide further
+              training.
             </p>
-            <a className="textlink" href="/writing/privacy-labels/">
-              How we interpreted the gaps <ArrowRight />
+            <a
+              className="textlink"
+              href={github + "/UNN-for-Multi-Genre-Music-Generation"}
+            >
+              Music generation project <ArrowRight />
+            </a>
+          </div>
+          <h3 className="studygroup">Other research and experiments</h3>
+          <details open>
+            <summary>Obesity and lifestyle data</summary>
+            <p>
+              I explored the distributions of age and body mass index, compared
+              lifestyle variables and trained a Random Forest classifier to
+              predict obesity categories. I used feature rankings to see which
+              variables the model relied on.
+            </p>
+            <a className="textlink" href={github + "/Obesity-Analysis"}>
+              Analysis and visualizations <ArrowRight />
             </a>
           </details>
-          <details>
+          <details id="endoscopy" open>
             <summary>
               Self-supervised learning on Hyper-Kvasir{" "}
               <small>In progress</small>
@@ -170,20 +227,11 @@ export default function Home() {
                 searchable text and tables from Bengali and English scans.
               </p>
               <p>
-                I founded{" "}
-                <a href="https://vaytechlounge.github.io/">
-                  VAY Tech &amp; Lounge
-                </a>
-                . I maintain{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Engine">
-                  VAY Engine
-                </a>
-                , a game editor written in Rust, and built job monitoring and
-                cancellation for{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Compute">
-                  VAY Compute
-                </a>
-                , a distributed task scheduler.
+                <a href={github + "/Shooting-Arena"}>Shooting Arena</a> was my
+                first Python game. I learned how movement, collisions and camera
+                controls fit together in a 3D scene. I continued that work in{" "}
+                <a href={github + "/Shooting-Arena-2.0"}>Shooting Arena 2.0</a>{" "}
+                with improved controls and enemy movement.
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />
@@ -191,12 +239,12 @@ export default function Home() {
             </div>
             <div className="timeline">
               <div>
-                <small>Oct 2026 — Present</small>
+                <small>Oct 2026 to Present</small>
                 <h3>MSc in Computer Science and Engineering</h3>
                 <p>BRAC University</p>
               </div>
               <div>
-                <small>May 2022 — May 2026</small>
+                <small>May 2022 to May 2026</small>
                 <h3>BSc in Computer Science and Engineering</h3>
                 <p>BRAC University</p>
               </div>

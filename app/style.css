@@ -1292,3 +1292,25 @@ footer .row {
     padding-inline: 14px;
   }
 }
+.studygroup {
+  font-size: clamp(25px, 3vw, 34px);
+  margin: 36px 0 24px;
+}
+.studyintro {
+  margin-bottom: 38px;
+  max-width: 660px;
+}
+.study-note {
+  margin: 40px 0 54px;
+  padding: 28px 0;
+  border-block: 1px solid var(--line);
+}
+.study-note h3,
+.study-note p {
+  margin: 14px 0;
+}
+.archive-section.meta {
+  margin: 32px 0 4px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
