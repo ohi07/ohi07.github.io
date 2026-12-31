@@ -58,9 +58,9 @@ export default function Home() {
               <div className="meta">CSE752 · Knowledge distillation</div>
               <h3>Can a model know when it’s wrong?</h3>
               <p>
-                Avishek Sengupta and I trained smaller models to learn from a
-                larger one. We checked how often the students were right and
-                whether their confidence matched that accuracy.
+                In a joint course project, I trained smaller models to learn
+                from a larger one. We checked how often the students were right
+                and whether their confidence matched that accuracy.
               </p>
               <p>
                 CRAD-KD reduced calibration error in all four settings. Standard
@@ -165,29 +165,32 @@ export default function Home() {
                 light and occlusion affect product recognition.
               </p>
               <p>
-                I maintain <a href="/projects/LaTeXuno/">LaTeXuno</a> and{" "}
-                <a href="/projects/BanglaLens/">BanglaLens</a>. Working with
-                contributors on both has made me pay closer attention to details
-                like a missing Bengali character in a PDF or a number that a
-                search box overlooks.
+                I build tools for two parts of my research routine. I use{" "}
+                <a href="/projects/LaTeXuno/">LaTeXuno</a> to write papers and
+                check for missing characters in PDFs, and{" "}
+                <a href="/projects/BanglaLens/">BanglaLens</a> to search Bengali
+                and English scans.
               </p>
               <p>
-                I founded <a href="https://vaytechlounge.github.io/">VAY Tech &amp; Lounge</a> and maintain{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Engine">VAY Engine</a>, a Rust editor for 2D games.
-                In the experimental 3D editor,{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Engine/pull/9">Rashed</a> made it possible to edit
-                two copies of the same mesh independently. I want to keep those
-                edits intact when a scene is saved and reopened.{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Engine/pull/8">@Devesh-Yadav10</a> improved the
-                launcher’s empty search results.
+                I founded{" "}
+                <a href="https://vaytechlounge.github.io/">
+                  VAY Tech &amp; Lounge
+                </a>{" "}
+                and maintain{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Engine">
+                  VAY Engine
+                </a>
+                , a 2D game editor written in Rust. My next step for the
+                experimental 3D editor is to test whether edits survive saving
+                and reopening a scene.
               </p>
               <p>
-                For <a href="https://github.com/vaytechlounge/VAY-Compute">VAY Compute</a>, I built a terminal
-                monitor and added job cancellation.{" "}
-                <a href="https://github.com/vaytechlounge/VAY-Compute/pull/2">@pfrog2255</a> wrote the Linux
-                setup guide. Separate credentials for each worker are on the{" "}
-                <a href="https://vaytechlounge.github.io/#roadmap">roadmap</a>.{" "}
-                <a href="https://vaytechlounge.github.io/#contributors">See project credits</a>.
+                For{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Compute">
+                  VAY Compute
+                </a>
+                , I built a terminal monitor and added job cancellation. I plan
+                to give each worker its own credentials.
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />
