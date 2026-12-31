@@ -148,12 +148,22 @@ export default function Home() {
                 test traffic signals on streets in Dhanmondi.
               </p>
               <p>
-                I also develop open-source software at{" "}
-                <a href="https://vaytechlounge.github.io/">
-                  VAY Tech &amp; Lounge
-                </a>
-                . The projects cover system monitoring, IT support and
-                self-hosted file storage.
+                I founded <a href="https://vaytechlounge.github.io/">VAY Tech &amp; Lounge</a> and maintain{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Engine">VAY Engine</a>, a Rust editor for 2D games.
+                In the experimental 3D editor,{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Engine/pull/9">Rashed</a> made it possible to edit
+                two copies of the same mesh independently. I want to keep those
+                edits intact when a scene is saved and reopened.{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Engine/pull/8">@Devesh-Yadav10</a> improved the
+                launcher’s empty search results.
+              </p>
+              <p>
+                For <a href="https://github.com/vaytechlounge/VAY-Compute">VAY Compute</a>, I built a terminal
+                monitor and added job cancellation.{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Compute/pull/2">@pfrog2255</a> wrote the Linux
+                setup guide. Separate credentials for each worker are on the{" "}
+                <a href="https://vaytechlounge.github.io/#roadmap">roadmap</a>.{" "}
+                <a href="https://vaytechlounge.github.io/#contributors">See project credits</a>.
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />
