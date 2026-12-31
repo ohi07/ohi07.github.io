@@ -1314,3 +1314,35 @@ footer .row {
   font-size: 14px;
   letter-spacing: 0.04em;
 }
+.lede a {
+  color: var(--green);
+  font-weight: 550;
+}
+.flagship {
+  grid-column: 1 / -1;
+  border-color: color-mix(in srgb, var(--green) 40%, var(--line));
+}
+.flagship .meta {
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.flagship h3 {
+  font-size: 32px;
+}
+@media (min-width: 821px) {
+  .flagship a {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    align-items: center;
+  }
+  .flagship .cover {
+    height: 100%;
+    object-fit: cover;
+  }
+  .flagship .info {
+    padding: clamp(24px, 3vw, 48px);
+  }
+  .flagship p {
+    font-size: 17px;
+  }
+}

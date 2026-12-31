@@ -52,7 +52,7 @@ export const projects = [
     category: "Web",
     stack: ["Python", "LaTeX", "JavaScript"],
     intro:
-      "Write a paper, manage BibTeX references and catch missing characters before sharing a PDF.",
+      "Write a paper locally, manage BibTeX references and preview the PDF beside your source.",
     detail: [
       "A LaTeX build can succeed even when a Bengali word disappears from the PDF. That is a particularly frustrating way to discover that a font is missing a character.",
       "LaTeXuno Doctor can build a one-page test file independently of the project. Its optional glyph check looks for missing characters, with guidance for Bengali, Arabic and Devanagari. The final visual check still matters, especially for letters that change shape when joined.",

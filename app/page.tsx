@@ -27,9 +27,10 @@ export default function Home() {
             </h1>
             <p className="role">Software Developer &amp; ML Researcher</p>
             <p className="lede">
-              I build web applications with Python, FastAPI, React and
-              PostgreSQL. My research focuses on computer vision and model
-              reliability using PyTorch.
+              I study how vision models respond to unfamiliar images. I also
+              build tools for my own research, including{" "}
+              <a href="/projects/LaTeXuno/">LaTeXuno</a> for writing papers and
+              BanglaLens for searching Bengali documents.
             </p>
             <div className="actions">
               <a className="btn primary" href="#research">
@@ -221,10 +222,10 @@ export default function Home() {
                 where I’m now pursuing my MSc.
               </p>
               <p>
-                I maintain <a href="/projects/LaTeXuno/">LaTeXuno</a>, a local
-                editor for research papers, and built{" "}
-                <a href="/projects/BanglaLens/">BanglaLens</a> to extract
-                searchable text and tables from Bengali and English scans.
+                My undergraduate thesis explored when a vision model should
+                adapt to new images. That question led me to test how blur
+                affects product recognition and how closely a model’s confidence
+                matches its accuracy.
               </p>
               <p>
                 <a href={github + "/Shooting-Arena"}>Shooting Arena</a> was my
@@ -232,6 +233,22 @@ export default function Home() {
                 controls fit together in a 3D scene. I continued that work in{" "}
                 <a href={github + "/Shooting-Arena-2.0"}>Shooting Arena 2.0</a>{" "}
                 with improved controls and enemy movement.
+              </p>
+              <p>
+                I founded{" "}
+                <a href="https://vaytechlounge.github.io/">
+                  VAY Tech &amp; Lounge
+                </a>
+                . I maintain{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Engine">
+                  VAY Engine
+                </a>
+                , a Rust game editor, and built a terminal monitor and job
+                cancellation for{" "}
+                <a href="https://github.com/vaytechlounge/VAY-Compute">
+                  VAY Compute
+                </a>
+                .
               </p>
               <a className="textlink" href={cv} download>
                 Download my CV <Download />

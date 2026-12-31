@@ -1,16 +1,20 @@
 # Abdur Rahman Ohi
 
-**Software developer and MSc student in Computer Science and Engineering at BRAC University**
+**Software Developer and Machine Learning Researcher** · Dhaka, Bangladesh
 
-I build web applications with Python, FastAPI, React and PostgreSQL. My research uses PyTorch to study what image classifiers get wrong and how reliably they estimate their own accuracy.
+I’m pursuing an MSc in Computer Science and Engineering at BRAC University. I study how vision models respond to unfamiliar images and when to trust their predictions. I also build tools I use in my own research, from searching Bengali documents to writing papers in LaTeX.
+
+My main tools are Python, PyTorch, FastAPI, React and PostgreSQL.
 
 [Portfolio](https://ohi07.github.io/) · [CV](https://ohi07.github.io/Abdur-Rahman-Ohi-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/abdur-rahman-ohi) · [Email](mailto:arohi.raj6203@gmail.com)
 
-## Selected software
-
-**[LaTeXuno](https://github.com/ohi07/LaTeXuno)**
+## Featured project · [LaTeXuno](https://github.com/ohi07/LaTeXuno)
 
 I maintain a local editor for writing papers, managing BibTeX references and previewing PDFs. The editor can flag missing characters even when compilation succeeds.
+
+I’m particularly interested in multilingual publishing. LaTeXuno Doctor helps writers check their compiler and diagnose missing Bengali, Arabic and Devanagari characters. [See the workspace](https://ohi07.github.io/projects/LaTeXuno/)
+
+## Selected software
 
 **[BanglaLens](https://github.com/ohi07/BanglaLens)**
 
@@ -57,6 +61,8 @@ I explored how neural networks learn musical patterns from MIDI sequences. The p
 ## Game development and systems
 
 [Shooting Arena](https://github.com/ohi07/Shooting-Arena) was my first Python game. I worked with PyOpenGL and GLUT on movement, collisions and computer opponents. In [Shooting Arena 2.0](https://github.com/ohi07/Shooting-Arena-2.0), I refined enemy movement, controls and camera behavior.
+
+I founded [VAY Tech & Lounge](https://vaytechlounge.github.io/). I maintain [VAY Engine](https://github.com/vaytechlounge/VAY-Engine), a game editor written in Rust, and built a terminal monitor and job cancellation for [VAY Compute](https://github.com/vaytechlounge/VAY-Compute).
 
 I also built a [SQL engine in Rust](https://github.com/ohi07/QueryForgeDB) and a [code analysis tool](https://github.com/ohi07/CodeAtlas) that traces dependencies from a changed file to its callers and tests.
 

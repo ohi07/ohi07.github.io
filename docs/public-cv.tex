@@ -50,11 +50,11 @@
 \urltext{https://github.com/ohi07}{github.com/ohi07}\sep
 \urltext{https://www.linkedin.com/in/abdur-rahman-ohi}{linkedin.com/in/abdur-rahman-ohi}}\par
 \vspace{10pt}
-I study how image quality and class imbalance affect what vision models recognize and how confident they are. I maintain open-source tools for writing research papers and searching Bengali documents.
+I build software for research and document processing with Python, React and PostgreSQL. At BRAC University, I use PyTorch to study how reliably vision models recognize unfamiliar images.
 
-\topic{Selected software projects}
+\topic{Featured software}
 \project{LaTeXuno}{LaTeXuno}{Local research writing workspace}{Python · JavaScript · LaTeX}
-Built a multi-file editor with BibTeX support and PDF previews. Reviewed and merged community contributions for missing-glyph diagnostics, citation guidance and handling duplicate figure filenames.
+Built and maintain a local editor for writing papers, managing BibTeX references and previewing PDFs. Integrated checks for missing characters and safeguards against overwriting figures with duplicate filenames.
 \entrygap
 \project{BanglaLens}{BanglaLens}{Offline Bengali and English OCR}{Tesseract · FastAPI · React}
 Built a document reader with table extraction and manual redaction. Added Unicode-aware search that matches Bengali and Latin digits on request while preserving the original text in exports.
@@ -63,7 +63,7 @@ Built a document reader with table extraction and manual redaction. Added Unicod
 Reduced ONNX file size by 66\% with dynamic INT8 at unchanged accuracy (97.22\% on 360 test digits). Median latency rose from 8.10 to 11.58 microseconds on one CPU thread.
 \entrygap
 \topic{Research experience}
-\itemtitle{\urltext{https://ohi07.github.io/research/crad-kd/}{CRAD-KD · Knowledge distillation}}{CSE752 · With Avishek Sengupta}
+\itemtitle{\urltext{https://ohi07.github.io/research/crad-kd/}{CRAD-KD · Knowledge distillation}}{CSE752 · Joint study}
 Compared MobileNetV2 students trained with a ResNet-34 teacher. CRAD-KD lowered expected calibration error by 2.22 to 10.40 percentage points versus standard distillation across four CIFAR settings. Standard distillation led on accuracy in both imbalanced settings. Each comparison used one seed.
 \entrygap
 \itemtitle{\urltext{https://ohi07.github.io/research/retail/}{Retail product recognition}}{CSE791 · Independent study}
@@ -80,12 +80,12 @@ Co-authored a study combining CLIP and DINOv2 features through lightweight adapt
 Comparing masked reconstruction and contrastive learning, separately and jointly, on endoscopy images.
 
 \entrygap
-\itemtitle{\gh{PrivacyLens}{PrivacyLens}}{MSc team study · December 2026}
+\itemtitle{\gh{PrivacyLens}{PrivacyLens}}{CSE772 · Team study}
 Compared 54 Google Play Data Safety entries with five apps’ privacy policies. We found 39 matching descriptions, seven ambiguous entries and eight without a specific explanation.
 \topic{Education · BRAC University}
 
-MSc in Computer Science and Engineering \hfill October 2026 – Present\par
-BSc in Computer Science and Engineering \hfill May 2022 – May 2026\par
+MSc in Computer Science and Engineering \hfill October 2026 to Present\par
+BSc in Computer Science and Engineering \hfill May 2022 to May 2026\par
 \newpage
 \fontsize{10.4}{13}\selectfont
 
@@ -122,12 +122,11 @@ Compared five controllers in 15 simulations of four Dhaka junctions. Built a bro
 \briefitem{\gh{GoGig}{GoGig}}{Built a freelance marketplace with bids, delivery tracking, a forum and role-based support queues. The \urltext{https://gogig-marketplace.vercel.app/}{public alpha} uses simulated payments.}
 \briefitem{\gh{QueryForgeDB}{QueryForgeDB}}{Built a Rust database engine with a SQL parser, table operations and explicit disk snapshots.}
 \briefitem{\gh{CodeAtlas}{CodeAtlas}}{Mapped imports in Python, JavaScript and TypeScript to show which files and tests depend on a change.}
-\briefitem{\vay{VAY-Monitor}{VAY Monitor}}{Streamed CPU, memory and NVIDIA GPU metrics to a React dashboard over WebSockets. Added SQLite history, threshold alerts and CSV exports.}
-\briefitem{\vay{VAY-Compute}{VAY Compute}}{Built a Python coordinator with a persistent SQLite queue for distributing independent jobs across worker machines.}
+\briefitem{\urltext{https://vaytechlounge.github.io/}{\textbf{VAY Tech \& Lounge · Founder}}}{Maintain \vay{VAY-Engine}{VAY Engine}, a Rust game editor. Built a terminal monitor and job cancellation for \vay{VAY-Compute}{VAY Compute}, a distributed task scheduler with a persistent SQLite queue.}
+\briefitem{\gh{Shooting-Arena}{Shooting Arena}}{Developed my first Python game with PyOpenGL and GLUT. Refined movement and controls in \gh{Shooting-Arena-2.0}{version 2.0}.}
 \briefitem{\gh{DataLens}{DataLens}}{Built a \urltext{https://datalens-opal.vercel.app/}{browser-based explorer} for finding duplicate rows and missing values in CSV and Excel files.}
 
-\topic{Technical writing}
-\urltext{https://ohi07.github.io/writing/privacy-labels/}{\textbf{What does a missing privacy disclosure tell us?}}\hfill Research note\par\vspace{3pt}
-\urltext{https://ohi07.github.io/writing/duplicate-images/}{\textbf{What a duplicate image can hide}}\hfill Research note\par\vspace{3pt}
-\urltext{https://ohi07.github.io/writing/alert-thresholds/}{\textbf{When a better ranking produces worse alerts}}\hfill Engineering note
+\topic{Additional research}
+\briefitem{\gh{UNN-for-Multi-Genre-Music-Generation}{CSE425 · Music generation}}{Compared neural networks for modeling MIDI sequences, including LSTM and variational autoencoders and a Transformer decoder.}
+\briefitem{\gh{Obesity-Analysis}{Lifestyle data analysis}}{Used a Random Forest classifier to rank features associated with obesity categories.}
 \end{document}

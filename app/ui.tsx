@@ -158,7 +158,7 @@ export function Work() {
       a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
   );
   const count = cards.length + rows.length;
-  const limit = browsing ? 6 : cards.length;
+  const limit = browsing ? 7 : cards.length;
   const more = [
     ...cards.slice(limit).map((p) => ({
       category: p.category,
@@ -213,7 +213,10 @@ export function Work() {
       {!count && <p>No matches. Try another name or clear the filters.</p>}
       <div className="grid">
         {cards.slice(0, limit).map((p) => (
-          <article key={p.slug}>
+          <article
+            key={p.slug}
+            className={p.slug === "LaTeXuno" ? "flagship" : undefined}
+          >
             <a href={"/projects/" + p.slug + "/"}>
               <img
                 className="cover"
@@ -224,11 +227,18 @@ export function Work() {
                 height="350"
               />
               <div className="info">
+                {p.slug === "LaTeXuno" && (
+                  <span className="meta">Featured project</span>
+                )}
                 <h3>
                   {p.title}
                   <ArrowUpRight />
                 </h3>
-                <p>{p.intro}</p>
+                <p>
+                  {p.intro}
+                  {p.slug === "LaTeXuno" &&
+                    " LaTeXuno Doctor checks your local TeX setup and helps diagnose missing characters in multilingual papers."}
+                </p>
                 <div className="tags">
                   {p.stack.map((t) => (
                     <span key={t}>{t}</span>
