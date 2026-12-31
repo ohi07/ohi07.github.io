@@ -18,19 +18,20 @@ export default function Home() {
         <div className="hero">
           <div className="intro">
             <div className="eyebrow">
-              <span>MSc in CSE · BRAC University</span>
+              <span>BRAC University · Dhaka, Bangladesh</span>
             </div>
             <h1>
               Abdur
               <br />
               Rahman <em>Ohi.</em>
             </h1>
-            <p className="role">Software Developer &amp; ML Researcher</p>
+            <p className="role">CSE Graduate &amp; MSc Student</p>
             <p className="lede">
-              I study how vision models respond to unfamiliar images. I also
-              build tools for my own research, including{" "}
-              <a href="/projects/LaTeXuno/">LaTeXuno</a> for writing papers and
-              BanglaLens for searching Bengali documents.
+              I enjoy building practical tools like{" "}
+              <a href="/projects/LaTeXuno/">LaTeXuno</a> and helping people
+              solve technical problems. I’m looking for internships, trainee
+              positions and entry level roles in software development or
+              technical support.
             </p>
             <div className="actions">
               <a className="btn primary" href="#research">
@@ -217,9 +218,15 @@ export default function Home() {
           <div className="split">
             <div>
               <p>
-                I’m a software developer based in Dhaka, Bangladesh. I earned my
-                BSc in Computer Science and Engineering at BRAC University,
-                where I’m now pursuing my MSc.
+                I earned my BSc in Computer Science and Engineering at BRAC
+                University, where I’m now pursuing my MSc. I enjoy learning new
+                technologies by solving everyday problems, from tracking down a
+                missing character in a PDF to making Bengali scans searchable.
+              </p>
+              <p>
+                I’m looking for a team where I can help users solve problems,
+                contribute to software projects and learn from experienced
+                colleagues. I’m also open to related technology roles.
               </p>
               <p>
                 My undergraduate thesis explored when a vision model should

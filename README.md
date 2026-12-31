@@ -1,10 +1,10 @@
 # Abdur Rahman Ohi
 
-**Software Developer and Machine Learning Researcher** · Dhaka, Bangladesh
+I earned my BSc in Computer Science and Engineering at BRAC University, where I’m now pursuing my MSc.
 
-I’m pursuing an MSc in Computer Science and Engineering at BRAC University. I study how vision models respond to unfamiliar images and when to trust their predictions. I also build tools I use in my own research, from searching Bengali documents to writing papers in LaTeX.
+I learn best by building something I can use. Writing research papers led me to develop LaTeXuno, and working with Bengali documents inspired BanglaLens. I also enjoy troubleshooting software and exploring machine learning through my coursework.
 
-My main tools are Python, PyTorch, FastAPI, React and PostgreSQL.
+**I’m looking for internships, trainee positions and entry level roles** in software development, technical support and related fields. I’d like to contribute to a team where I can learn from experienced colleagues and take on more responsibility as I grow.
 
 [Portfolio](https://ohi07.github.io/) · [CV](https://ohi07.github.io/Abdur-Rahman-Ohi-CV.pdf) · [LinkedIn](https://www.linkedin.com/in/abdur-rahman-ohi) · [Email](mailto:arohi.raj6203@gmail.com)
 

@@ -2,10 +2,9 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./style.css";
 import type { Metadata } from "next";
-const title =
-  "Abdur Rahman Ohi — Software Developer & Computer Vision Researcher";
+const title = "Abdur Rahman Ohi | CSE Graduate and MSc Student";
 const description =
-  "Abdur Rahman Ohi builds open-source research software and studies computer vision at BRAC University. Explore his work on knowledge distillation, retail image recognition, LaTeXuno and BanglaLens.";
+  "BRAC University graduate and MSc student seeking internships, trainee positions and entry level roles in software development and technical support. Explore my projects and coursework.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ohi07.github.io"),
   title,
