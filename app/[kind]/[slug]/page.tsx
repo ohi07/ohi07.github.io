@@ -40,6 +40,22 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Detail(props: Props) {
   const item = await entry(props);
+  const preview =
+    item.slug === "LaTeXuno"
+      ? {
+          width: 823,
+          alt: "LaTeXuno showing a paper outline, LaTeX source and successful build log.",
+          url: item.link + "#latexuno-doctor",
+          label: "Explore LaTeXuno Doctor",
+        }
+      : item.slug === "BanglaLens"
+        ? {
+            width: 1440,
+            alt: "BanglaLens showing a masked sample invoice beside the extracted table.",
+            url: item.link + "/blob/main/docs/search.md",
+            label: "See Bengali search examples",
+          }
+        : null;
   return (
     <div id="top">
       <Nav />
@@ -52,13 +68,31 @@ export default async function Detail(props: Props) {
         {item.intro && (
           <>
             <p className="lead">{item.intro}</p>
-            <img className="cover" src={"/" + item.slug + ".svg"} alt="" />
+            {preview ? (
+              <a href={"/" + item.slug + ".png"}>
+                <img
+                  className="workspace"
+                  width={preview.width}
+                  height={880}
+                  src={"/" + item.slug + ".png"}
+                  alt={preview.alt}
+                />
+              </a>
+            ) : (
+              <img className="cover" src={"/" + item.slug + ".svg"} alt="" />
+            )}
           </>
         )}
         {item.body.map((t) => (
           <p key={t}>{t}</p>
         ))}
         <div className="actions">
+          {preview && (
+            <a className="btn primary" href={preview.url}>
+              {preview.label}
+              <ArrowUpRight />
+            </a>
+          )}
           {item.demo && (
             <a className="btn primary" href={item.demo}>
               Open live demo <ArrowUpRight />

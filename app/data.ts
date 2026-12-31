@@ -3,39 +3,85 @@ export const github = "https://github.com/ohi07";
 export const linkedin = "https://www.linkedin.com/in/abdur-rahman-ohi";
 export const cv = "/Abdur-Rahman-Ohi-CV.pdf";
 export const study = github + "/CSE791-Retail-Robustness";
+export const course = github + "/CSE752-CRAD-KD-Course";
+// Top-1 accuracy and expected calibration error (%), course report, Table II.
+export const distillation = [
+  {
+    label: "IR50",
+    name: "CIFAR-100 · IR50",
+    standard: [44.36, 34.6],
+    crad: [41.85, 24.2],
+  },
+  {
+    label: "IR100",
+    name: "CIFAR-100 · IR100",
+    standard: [37.37, 39.0],
+    crad: [35.42, 28.8],
+  },
+  {
+    label: "CIFAR-100",
+    name: "CIFAR-100 · Balanced",
+    standard: [75.36, 13.84],
+    crad: [75.52, 5.62],
+  },
+  {
+    label: "CIFAR-10",
+    name: "CIFAR-10 · Balanced",
+    standard: [93.13, 5.44],
+    crad: [92.96, 3.22],
+  },
+];
+// Final held-out evaluation, not the historical validation runs.
 export const metrics = [
-  { label: "Severe blur", values: [65.08, 71.75, 83.81] },
-  { label: "Low light", values: [89.52, 93.02, 95.56] },
-  { label: "Occlusion", values: [79.37, 83.81, 83.49] },
-  { label: "Clean", values: [96.19, 96.83, 95.87] },
+  { label: "Severe blur", values: [71.6, 77.16, 85.19] },
+  { label: "Low light", values: [91.98, 88.89, 92.59] },
+  { label: "Occlusion", values: [83.95, 87.04, 87.65] },
+  { label: "Clean", values: [94.44, 88.27, 90.12] },
 ];
 export const vay = "https://github.com/vaytechlounge";
 export const repository = (slug: string) =>
-  (["VAY-Monitor", "VAY-Desk", "VAY-Drive"].includes(slug) ? vay : github) +
+  (["VAY-Compute", "VAY-Monitor", "VAY-Desk", "VAY-Drive"].includes(slug)
+    ? vay
+    : github) +
   "/" +
   slug;
 export const projects = [
+  {
+    slug: "LaTeXuno",
+    title: "LaTeXuno",
+    category: "Web",
+    stack: ["Python", "LaTeX", "JavaScript"],
+    intro:
+      "Write a paper, manage BibTeX references and catch missing characters before sharing a PDF.",
+    detail: [
+      "A LaTeX build can succeed even when a Bengali word disappears from the PDF. That is a particularly frustrating way to discover that a font is missing a character.",
+      "LaTeXuno Doctor can build a one-page test file independently of the project. Its optional glyph check looks for missing characters, with guidance for Bengali, Arabic and Devanagari. The final visual check still matters, especially for letters that change shape when joined.",
+      "I maintain the editor with help from contributors. Recent changes on the main branch explain what to do when a citation list is empty and prevent a new figure from overwriting an existing image with the same filename. LaTeXuno is still in alpha.",
+    ],
+  },
   {
     slug: "BanglaLens",
     title: "BanglaLens",
     category: "ML",
     stack: ["Tesseract", "FastAPI", "React"],
     intro:
-      "Extract tables from Bengali and English scans and create searchable PDFs offline.",
+      "Search Bengali and English scans, check extracted tables and mask sensitive text offline.",
     detail: [
-      "A bilingual invoice can put a Bengali description, an English product code and a price on the same line. BanglaLens lets you check the extracted table against the scan before exporting it as JSON, plain text or a searchable PDF.",
-      "Recognition runs locally. The first pass masks lines that appear to contain details such as phone numbers or email addresses. Since OCR can miss a digit or a whole line, the reader can review each page and draw additional masks before sharing it.",
-      "The sample invoice doubles as a regression test. I compare the clean page with a noisy version and a smaller copy, checking both transcription errors and whether the table survives the scan.",
+      "A search for 425 can miss a receipt that says ৪২৫. BanglaLens lets you match both forms with one query. You can turn that option off when the exact spelling of an identifier matters.",
+      "The reader ranks exact matches first and labels partial or equivalent-digit matches. It counts matching lines and highlights the relevant part of the scan. A whole-word search for কো skips কোল. The search comparison leaves the original OCR text intact when copied or exported to TXT and JSON.",
+      "I use fictional invoices and forms to test search and table extraction. The reader also masks likely contact details, but a missed character can leave sensitive text visible. You can inspect each page and draw extra masks before exporting a searchable PDF.",
     ],
   },
   {
     slug: "SimuCity",
     title: "SimuCity",
+    demo: "https://simucity.vercel.app/",
     category: "Tools",
     stack: ["SUMO", "Python", "React"],
     intro:
-      "Compare five ways to control traffic lights at four junctions in Dhanmondi, Dhaka.",
+      "Close a street on a map, trace a detour or compare five traffic signal controllers in Dhaka.",
     detail: [
+      "In the browser lab, pick a neighborhood, select two points and close one or more roads. The map traces the shortest remaining route within the selected area. You can download the scenario with the road geometry and distances.",
       "What happens to a signal plan when a road closes and an ambulance needs to get through? SimuCity replays those events on a small street network from OpenStreetMap. The dashboard and the command-line experiments use the same SUMO simulation.",
       "I compared fixed timing, adaptive rules and three learned controllers. Each faced the same traffic requests across three seeds. Adaptive rules had the lowest mean delay at 42.43 seconds per request. Fixed signals completed the most trips, averaging 187.3 per run.",
       "The two measures answer different questions. Delay includes vehicles still waiting to enter the network. Completed trips count only those that reach their destination. These 15 short simulations describe one scenario, and the learned controllers trained without incidents.",
@@ -116,17 +162,6 @@ export const projects = [
     ],
   },
   {
-    slug: "LaTeXuno",
-    title: "LaTeXuno",
-    category: "Web",
-    stack: ["Python", "LaTeX", "JavaScript"],
-    intro: "Write a paper locally and see the compiled PDF beside the source.",
-    detail: [
-      "Adding a diagram to a paper usually means moving the image, typing a path and remembering the figure syntax. LaTeXuno turns that sequence into a single drop into the editor.",
-      "The editor inserts the figure at the cursor and lets you choose a caption and width. A local LaTeX installation compiles the selected entry file. The build log sits beside the PDF so you can trace a problem back to your source.",
-    ],
-  },
-  {
     slug: "VAY-Monitor",
     title: "VAY Monitor",
     category: "Tools",
@@ -160,12 +195,12 @@ export const posts = [
     tag: "Research note",
     body: [
       "Before training a classifier, ask what counts as a new example. If the same photo appears in the training and validation sets under different filenames, a model can recognize the picture without learning what distinguishes the product.",
-      "In our retail study, we started with 734 images across 11 labels. We compared decoded pixels and found ten groups of exact matches. Some matches crossed labels. A repeated image can be removed, but conflicting labels raise a separate question about which product is actually pictured.",
-      "We excluded two ambiguous classes and worked with 586 images across nine products. The remaining split contained 427 training images, 105 validation images and 54 untouched test images.",
+      "I began my retail study with 734 images across 11 product labels. A comparison of decoded pixels revealed ten groups of identical images. Some crossed labels, which raised a harder question about the identity of the product.",
+      "I excluded two ambiguous classes, leaving 586 images across nine products. The initial split had 427 training, 105 validation and 54 test images. A stricter check removed 28 more development images before the final evaluation. The 54 test images stayed the same.",
       "That check catches identical pixels. It can still miss a resized copy or another frame of the same scene. My next check would be to group visually similar images, inspect them side by side and keep photographs from the same capture session together.",
     ],
-    link: study,
-    action: "Read the study protocol",
+    link: "/research/retail/",
+    action: "Read the final results",
   },
   {
     slug: "alert-thresholds",
@@ -219,6 +254,34 @@ export const results = [
   },
 ];
 export const archive = [
+  {
+    title: "CodeAtlas",
+    repo: "CodeAtlas",
+    category: "Tools",
+    description:
+      "Trace dependencies from a changed file to its callers and tests across Python, JavaScript and TypeScript, without running the project.",
+  },
+  {
+    title: "QueryForgeDB",
+    repo: "QueryForgeDB",
+    category: "Tools",
+    description:
+      "A small Rust database engine with a SQL parser, table operations and explicit snapshots you can save and restore.",
+  },
+  {
+    title: "VAY Compute",
+    repo: "VAY-Compute",
+    category: "Tools",
+    description:
+      "A Python coordinator distributes jobs to worker machines over HTTP and keeps a persistent SQLite queue.",
+  },
+  {
+    title: "BanglaFive",
+    repo: "BanglaFive",
+    category: "Tools",
+    description:
+      "A five-word Bangla vocabulary quiz for the terminal. Each Python session shuffles the choices and reviews missed words.",
+  },
   {
     title: "PrivacyLens",
     repo: "PrivacyLens",
@@ -279,8 +342,9 @@ export const archive = [
     title: "GoGig",
     repo: "GoGig",
     category: "Web",
+    demo: "https://gogig-marketplace.vercel.app/",
     description:
-      "A freelance marketplace that turns an accepted bid into an order, with Stripe test checkout, delivery approval and live messaging.",
+      "A freelance marketplace with bidding, order tracking, community discussions and support queues. The public alpha uses simulated payments.",
   },
   {
     title: "Multi-genre music generation",

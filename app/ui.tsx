@@ -21,6 +21,7 @@ import {
   archive,
   projects,
   metrics,
+  distillation,
   github,
   linkedin,
   email,
@@ -155,18 +156,17 @@ export function Work() {
   const count = cards.length + rows.length;
   const limit = browsing ? 6 : cards.length;
   const more = [
-    ...cards
-      .slice(limit)
-      .map((p) => ({
-        title: p.title,
-        description: p.intro,
-        href: "/projects/" + p.slug + "/",
-        local: true,
-      })),
+    ...cards.slice(limit).map((p) => ({
+      title: p.title,
+      description: p.intro,
+      href: "/projects/" + p.slug + "/",
+      local: true,
+    })),
     ...rows.map((p) => ({
       title: p.title,
       description: p.description,
       href: p.repo ? repository(p.repo) : "",
+      demo: p.demo,
       local: false,
     })),
   ];
@@ -251,11 +251,63 @@ export function Work() {
     </section>
   );
 }
+export function DistillationChart() {
+  const [index, select] = useState(0);
+  const result = distillation[index];
+  return (
+    <div className="chart kd">
+      <div className="filters" role="group" aria-label="CIFAR training split">
+        {distillation.map(({ label }, i) => (
+          <button
+            key={label}
+            onClick={() => select(i)}
+            aria-pressed={index === i}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <h4>{result.name} · Test results</h4>
+        <table aria-label="Student accuracy and expected calibration error">
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">Accuracy ↑</th>
+              <th scope="col">ECE ↓</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[result.standard, result.crad].map((values, i) => (
+              <tr key={i}>
+                <th scope="row">{i === 0 ? "Standard KD" : "CRAD-KD"}</th>
+                {values.map((v, k) => {
+                  const other = (i === 0 ? result.crad : result.standard)[k];
+                  const better = k === 0 ? v > other : v < other;
+                  return (
+                    <td key={k} className={better ? "best" : ""}>
+                      {v.toFixed(2)}%
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <small>
+        Lower expected calibration error (ECE) means confidence better reflects
+        accuracy. One seed per setting.
+      </small>
+    </div>
+  );
+}
+
 export function Chart() {
   const [ix, select] = useState(0);
   return (
     <div className="chart">
-      <div className="filters">
+      <div className="filters" role="group" aria-label="Retail test conditions">
         {metrics.map(({ label }, i) => (
           <button key={label} aria-pressed={i === ix} onClick={() => select(i)}>
             {label}
@@ -272,7 +324,7 @@ export function Chart() {
               "Clean images",
             ][ix]
           }{" "}
-          · Validation accuracy
+          · Test accuracy
         </h4>
         {metrics[ix].values.map((v, i) => (
           <div className="metric" key={i}>
@@ -286,7 +338,7 @@ export function Chart() {
           </div>
         ))}
       </div>
-      <small>Mean across 3 seeds · 105 validation images</small>
+      <small>Mean across 3 seeds · 54 held-out images</small>
     </div>
   );
 }
@@ -371,7 +423,13 @@ function ProjectArchive({
   rows,
 }: {
   collapsed: boolean;
-  rows: { title: string; description: string; href: string; local: boolean }[];
+  rows: {
+    title: string;
+    description: string;
+    href: string;
+    local: boolean;
+    demo?: string;
+  }[];
 }) {
   const entries = rows.map((p) => (
     <div className="archive-row" key={p.title}>
@@ -384,7 +442,14 @@ function ProjectArchive({
           p.title
         )}
       </h3>
-      <p>{p.description}</p>
+      <p>
+        {p.description}{" "}
+        {p.demo && (
+          <a className="textlink" href={p.demo}>
+            Try the alpha <ArrowUpRight size={15} />
+          </a>
+        )}
+      </p>
     </div>
   ));
   return collapsed ? (

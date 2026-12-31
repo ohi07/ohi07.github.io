@@ -1,7 +1,15 @@
 import { ArrowDown, ArrowUpRight, Download, ArrowRight } from "lucide-react";
-import { Nav, Social, Work, Chart, ThesisChart, Footer } from "./ui";
+import {
+  Nav,
+  Social,
+  Work,
+  Chart,
+  DistillationChart,
+  ThesisChart,
+  Footer,
+} from "./ui";
 import Figure from "./figure";
-import { cv, study, posts, github, thesisTitle, thesisPath } from "./data";
+import { cv, posts, github, thesisTitle, thesisPath } from "./data";
 export default function Home() {
   return (
     <div id="top">
@@ -19,13 +27,13 @@ export default function Home() {
             </h1>
             <p className="role">Software Developer &amp; ML Researcher</p>
             <p className="lede">
-              I study how vision models respond to blur, low light and other
-              changes in an image. I build open-source tools for reading Bengali
-              documents, comparing models and reproducing experiments.
+              I study when to trust a vision model’s predictions. I also build
+              LaTeXuno for writing research papers and BanglaLens for searching
+              Bengali and English documents.
             </p>
             <div className="actions">
-              <a className="btn primary" href={thesisPath}>
-                Explore thesis <ArrowRight />
+              <a className="btn primary" href="#research">
+                Explore research <ArrowRight />
               </a>
               <a className="btn" href="#projects">
                 View projects <ArrowDown />
@@ -45,7 +53,46 @@ export default function Home() {
           <h2>
             Research<span>.</span>
           </h2>
-          <div className="split thesis-feature">
+          <div className="split study-block" id="crad-kd">
+            <div>
+              <div className="meta">CSE752 · Knowledge distillation</div>
+              <h3>Can a model know when it’s wrong?</h3>
+              <p>
+                Avishek Sengupta and I trained smaller models to learn from a
+                larger one. We checked how often the students were right and
+                whether their confidence matched that accuracy.
+              </p>
+              <p>
+                CRAD-KD reduced calibration error in all four settings. Standard
+                distillation classified more images correctly on both imbalanced
+                splits.
+              </p>
+              <a className="textlink" href="/research/crad-kd/">
+                Compare the four experiments <ArrowRight />
+              </a>
+            </div>
+            <DistillationChart />
+          </div>
+          <div className="split study-block" id="retail">
+            <div>
+              <div className="meta">CSE791 · Independent study</div>
+              <h3>What happens when a product photo is blurry?</h3>
+              <p>
+                I tested EfficientNet-B0 on nine retail products. Under severe
+                blur, targeted augmentation gave 13 more correct predictions
+                than generic augmentation across three runs on the same 54 test
+                images.
+              </p>
+              <p>
+                On clear photos, the simplest training policy performed best.
+              </p>
+              <a className="textlink" href="/research/retail/">
+                Explore the held-out results <ArrowRight />
+              </a>
+            </div>
+            <Chart />
+          </div>
+          <div className="split thesis-feature last-study">
             <div>
               <div className="meta">Undergraduate thesis · 2026</div>
               <h3>
@@ -63,28 +110,6 @@ export default function Home() {
               </a>
             </div>
             <ThesisChart />
-          </div>
-          <div className="split" id="retail">
-            <div>
-              <div className="meta">
-                Computer vision &nbsp; / &nbsp; MSc group study
-              </div>
-              <h3>What happens when a product photo is blurry?</h3>
-              <p>
-                We trained EfficientNet-B0 to recognize nine products. Targeted
-                augmentation improved accuracy under severe blur by 18.73
-                percentage points over basic augmentation, but it didn’t improve
-                accuracy on clean images.
-              </p>
-              <p>
-                These are preliminary validation results. We kept 54 test images
-                aside for the final evaluation.
-              </p>
-              <a className="textlink" href={study}>
-                Study and methodology <ArrowUpRight />
-              </a>
-            </div>
-            <Chart />
           </div>
           <details>
             <summary>
@@ -140,12 +165,11 @@ export default function Home() {
                 light and occlusion affect product recognition.
               </p>
               <p>
-                I built <a href="/projects/ResearchVault/">ResearchVault</a> to
-                find the page behind a citation and{" "}
-                <a href="/projects/ReproLab/">ReproLab</a> to keep track of
-                which training runs went into a table. For a different kind of
-                experiment, I use <a href="/projects/SimuCity/">SimuCity</a> to
-                test traffic signals on streets in Dhanmondi.
+                I maintain <a href="/projects/LaTeXuno/">LaTeXuno</a> and{" "}
+                <a href="/projects/BanglaLens/">BanglaLens</a>. Working with
+                contributors on both has made me pay closer attention to details
+                like a missing Bengali character in a PDF or a number that a
+                search box overlooks.
               </p>
               <p>
                 I founded <a href="https://vaytechlounge.github.io/">VAY Tech &amp; Lounge</a> and maintain{" "}

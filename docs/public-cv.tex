@@ -50,32 +50,31 @@
 \urltext{https://github.com/ohi07}{github.com/ohi07}\sep
 \urltext{https://www.linkedin.com/in/abdur-rahman-ohi}{linkedin.com/in/abdur-rahman-ohi}}\par
 \vspace{10pt}
-I build open-source tools for Bengali OCR and machine learning experiments with Python, PyTorch and React. At BRAC University, I study how image quality affects computer vision models.
+I study how image quality and class imbalance affect what vision models recognize and how confident they are. I maintain open-source tools for writing research papers and searching Bengali documents.
 
 \topic{Selected software projects}
+\project{LaTeXuno}{LaTeXuno}{Local research writing workspace}{Python · JavaScript · LaTeX}
+Built a multi-file editor with BibTeX support and PDF previews. Reviewed and merged community contributions for missing-glyph diagnostics, citation guidance and handling duplicate figure filenames.
+\entrygap
 \project{BanglaLens}{BanglaLens}{Offline Bengali and English OCR}{Tesseract · FastAPI · React}
-Built a local workspace for extracting fields and tables from scanned documents. Added automatic masking and manual review before export to searchable PDF, JSON or text.
+Built a document reader with table extraction and manual redaction. Added Unicode-aware search that matches Bengali and Latin digits on request while preserving the original text in exports.
 \entrygap
 \project{ModelForge}{ModelForge}{Neural network benchmarking}{PyTorch · ONNX Runtime}
 Reduced ONNX file size by 66\% with dynamic INT8 at unchanged accuracy (97.22\% on 360 test digits). Median latency rose from 8.10 to 11.58 microseconds on one CPU thread.
 \entrygap
-\project{SimuCity}{SimuCity}{Traffic signal simulation in Dhaka}{SUMO · Python · React}
-Compared five controllers across 15 simulations of four Dhanmondi junctions. Adaptive rules produced the lowest mean delay per request, while fixed signals completed the most trips.
-\entrygap
-\project{DataLens}{DataLens}{Spreadsheet analysis in the browser}{JavaScript · Vite · Canvas}
-Built a CSV and Excel explorer that keeps files on the user’s device. Users can flag duplicates, filter out missing values, inspect a histogram and export the filtered rows. \urltext{https://datalens-opal.vercel.app/}{\textbf{Live demo}}
-
 \topic{Research experience}
+\itemtitle{\urltext{https://ohi07.github.io/research/crad-kd/}{CRAD-KD · Knowledge distillation}}{CSE752 · With Avishek Sengupta}
+Compared MobileNetV2 students trained with a ResNet-34 teacher. CRAD-KD lowered expected calibration error by 2.22 to 10.40 percentage points versus standard distillation across four CIFAR settings. Standard distillation led on accuracy in both imbalanced settings. Each comparison used one seed.
+\entrygap
+\itemtitle{\urltext{https://ohi07.github.io/research/retail/}{Retail product recognition}}{CSE791 · Independent study}
+Evaluated EfficientNet-B0 on 54 held-out images of nine products across three seeds. Under severe blur, targeted augmentation reached \cvbold{85.19\%} accuracy versus 77.16\% for generic augmentation. Basic augmentation led on clean images.
+\entrygap
 \itemtitle{Undergraduate group thesis \enspace\urltext{https://ohi07.github.io/research/umctta/}{UMCTTA}}{BRAC University · June 2026}
 {\itshape Unified Meta-Learning Framework for Continual Test-Time Adaptation of Multi-Modal Vision Foundation Models Under Compound Distribution Shifts}\par\vspace{3pt}
 Co-authored a study combining CLIP and DINOv2 features through lightweight adapters and attention. Compared three update strategies on CIFAR-10-C, using first-order MAML to learn a rate for each layer.\par\vspace{5pt}
 {\color{Soft}\fontsize{9.8}{12}\selectfont Mean accuracy across six pairs of image corruptions on CIFAR-10-C · Single seed}\par\vspace{3pt}
 {\setlength{\fboxsep}{6pt}\noindent\colorbox{Paper}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{%
 \score{Teal}{81.74\%}{No adaptation}\score{Copper}{40.60\%}{Fixed-rate adaptation}\score{Teal}{81.73\%}{Meta-learned rates}}}}\par\vspace{5pt}
-In a continual stream, accuracy fell from \cvbold{90.66\%} without updates to \cvbold{10.87\%} with fixed-rate adaptation.
-\entrygap
-\itemtitle{\gh{CSE791-Retail-Robustness}{Retail product recognition}}{MSc group study · Ongoing}
-Audited 734 images and prepared a 586-image pilot across nine products. Under severe blur, targeted augmentation raised mean validation accuracy from 65.08\% to \cvbold{83.81\%} across three seeds. We saw no gain on clean images and reserved 54 images for testing.
 \entrygap
 \itemtitle{Self-supervised learning on Hyper-Kvasir}{In progress}
 Comparing masked reconstruction and contrastive learning, separately and jointly, on endoscopy images.
@@ -94,7 +93,7 @@ BSc in Computer Science and Engineering \hfill May 2022 – May 2026\par
 {\fontsize{17}{20}\selectfont\bfseries\color{Ink}Abdur Rahman \textcolor{Teal}{Ohi}}\hfill
 \urltext{https://github.com/ohi07?tab=repositories}{github.com/ohi07}\par
 \topic{Technical skills}
-\skill{Programming}{Python, C, C++, JavaScript, TypeScript, SQL}
+\skill{Programming}{Python, Rust, C, C++, JavaScript, TypeScript, SQL}
 \skill{Web and APIs}{FastAPI, Django, Node.js, React, Vite, Streamlit, REST APIs, WebSockets, HTML, CSS}
 \skill{Data and search}{PostgreSQL, MySQL, MariaDB, SQLite, Qdrant, Neo4j, FAISS}
 \skill{Machine learning}{PyTorch, scikit-learn, OpenCV, ONNX, YOLO, CLIP, DINOv2, EfficientNet, ResNet, MAML, self-supervised learning, retrieval-augmented generation, LangGraph, Ollama}
@@ -115,16 +114,17 @@ Used YOLO to locate packages, ResNet-50 to encode each crop and FAISS to find ma
 \project{ResearchVault}{ResearchVault}{Local paper library}{PostgreSQL · Ollama · React · Streamlit}
 Linked each search result to its source PDF page. Added keyword search, local embeddings and a citation graph that connects papers through Crossref reference DOIs.
 \entrygap
-\project{LaTeXuno}{LaTeXuno}{Local writing environment}{Python · LaTeX · JavaScript}
-Built an editor that compiles multi-file projects and displays the PDF and build log beside the source. Dropping a figure into the editor inserts the markup at the cursor with the chosen width and caption.
+\project{SimuCity}{SimuCity}{Traffic simulation and \urltext{https://simucity.vercel.app/}{street closure lab}}{SUMO · Python · React}
+Compared five controllers in 15 simulations of four Dhaka junctions. Built a browser map for closing streets and finding alternative routes with OpenStreetMap data.
 
 \topic{Systems and web applications}
 \briefitem{\gh{PacketGaze}{PacketGaze}}{Trained an autoencoder on benign traffic. Built a console to inspect reconstruction errors and preview how an alert threshold affects precision, recall and false positives.}
-\briefitem{\gh{GoGig}{GoGig}}{Connected bids to orders, Stripe test checkout and delivery approval on a freelance marketplace. Streamed chat and support updates over authenticated connections.}
+\briefitem{\gh{GoGig}{GoGig}}{Built a freelance marketplace with bids, delivery tracking, a forum and role-based support queues. The \urltext{https://gogig-marketplace.vercel.app/}{public alpha} uses simulated payments.}
+\briefitem{\gh{QueryForgeDB}{QueryForgeDB}}{Built a Rust database engine with a SQL parser, table operations and explicit disk snapshots.}
+\briefitem{\gh{CodeAtlas}{CodeAtlas}}{Mapped imports in Python, JavaScript and TypeScript to show which files and tests depend on a change.}
 \briefitem{\vay{VAY-Monitor}{VAY Monitor}}{Streamed CPU, memory and NVIDIA GPU metrics to a React dashboard over WebSockets. Added SQLite history, threshold alerts and CSV exports.}
-\briefitem{\vay{VAY-Desk}{VAY Desk}}{Built an IT helpdesk and equipment register with staff tickets and administrator access. Packaged React, FastAPI and PostgreSQL with Docker Compose and added GitHub Actions checks.}
-\briefitem{\vay{VAY-Drive}{VAY Drive}}{Built a self-hosted file manager with separate member drives and trash recovery. Stored files in MinIO and metadata in PostgreSQL, with a transactional migration from SQLite.}
-\briefitem{\gh{Admeme}{Admeme} and \gh{Admeme-Fluxer}{Admeme for Fluxer}}{Built Python community bots with server-specific role rewards, moderation logs and voice activity tracking. The Fluxer edition is in offline testing.}
+\briefitem{\vay{VAY-Compute}{VAY Compute}}{Built a Python coordinator with a persistent SQLite queue for distributing independent jobs across worker machines.}
+\briefitem{\gh{DataLens}{DataLens}}{Built a \urltext{https://datalens-opal.vercel.app/}{browser-based explorer} for finding duplicate rows and missing values in CSV and Excel files.}
 
 \topic{Technical writing}
 \urltext{https://ohi07.github.io/writing/privacy-labels/}{\textbf{What does a missing privacy disclosure tell us?}}\hfill Research note\par\vspace{3pt}
